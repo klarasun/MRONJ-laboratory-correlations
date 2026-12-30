@@ -1,0 +1,41 @@
+{
+ "part": "p3",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6"
+ },
+ "wbc_quantiles": {
+  "stage_I_II": {
+   "n": 207,
+   "q0": 1.9,
+   "q5": 3.024,
+   "q10": 3.382,
+   "q25": 4.2,
+   "q50": 5.61,
+   "q75": 6.85,
+   "q90": 8.598,
+   "q95": 10.078999999999999,
+   "q100": 13.38
+  },
+  "stage_III": {
+   "n": 79,
+   "q0": 3.5,
+   "q5": 3.7,
+   "q10": 4.096,
+   "q25": 5.01,
+   "q50": 6.05,
+   "q75": 7.07,
+   "q90": 8.700000000000001,
+   "q95": 9.718999999999992,
+   "q100": 14.12
+  }
+ },
+ "below_3_5": {
+  "stage_I_II": 26,
+  "stage_III": 0
+ },
+ "note": "Primary threshold 3.5 x 10^9/L (WS/T 405-2012). Alternative threshold pending the laboratory reference limit used by the hospital."
+}

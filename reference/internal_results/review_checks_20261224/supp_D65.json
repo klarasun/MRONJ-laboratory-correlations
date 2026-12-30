@@ -1,0 +1,76 @@
+{
+ "A_CHE_testing_period": {
+  "n_period": 166,
+  "n_recorded": 154,
+  "n_severe_period": 46,
+  "n_severe_recorded": 44,
+  "complete_case": {
+   "n": 154,
+   "n_severe": 44,
+   "beta": -0.6971240477495521,
+   "se": 0.22383382191418527,
+   "OR": 0.49801551503722824,
+   "OR_ci95": [
+    0.32115536262514877,
+    0.7722724951265505
+   ],
+   "p_wald": 0.0018427478963981636,
+   "statistic": 10.971654957393838,
+   "df": 1,
+   "p_lrt": 0.000925161009205882
+  },
+  "ipw_within_period": {
+   "status": "NOT_ESTIMABLE",
+   "reason": "insufficient class size or residual degrees of freedom",
+   "n_period_complete": 166,
+   "n_not_recorded": 12,
+   "recording_model": "covariates + stage + ALB + log(1+ALT), fitted within the period"
+  },
+  "firth_recorded": {
+   "n": 154,
+   "OR": 0.5341742135808648,
+   "OR_profile_ci95": [
+    0.3449747817831983,
+    0.7954560423285044
+   ],
+   "penalized_LRT": 9.877194639030222,
+   "p": 0.0016733988080160124
+  }
+ },
+ "B_WBC_below_4": {
+  "n": 286,
+  "flag_nonsevere": 40,
+  "n_nonsevere": 207,
+  "flag_severe": 7,
+  "n_severe": 79,
+  "beta": -0.9112798119761046,
+  "OR": 0.4020093982214358,
+  "OR_profile_ci95": [
+   0.15389050698013756,
+   0.9407993316522523
+  ],
+  "penalized_LRT": 4.441132838766919,
+  "p": 0.03508296109502441,
+  "iterations": 10,
+  "max_score": 2.449254132841361e-10,
+  "context_terms": [
+   "intercept",
+   "age",
+   "sex=\u7537",
+   "underlying_disease=4",
+   "underlying_disease=3",
+   "underlying_disease=1",
+   "underlying_disease=7",
+   "underlying_disease=6",
+   "underlying_disease=5",
+   "drug_type=2",
+   "drug_type=3"
+  ],
+  "prevalence_difference_severe_minus_nonsevere": -0.10462912003913655,
+  "ci95_newcombe": [
+   -0.17898551999027235,
+   -0.00859757321271376
+  ],
+  "min_WBC_stage_III": 3.5
+ }
+}

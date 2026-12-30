@@ -1,0 +1,59 @@
+{
+ "part": "p10net",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6"
+ },
+ "bootstrap": 1999,
+ "scenarios": {
+  "S1_excluded": {
+   "counts": {
+    "nonsevere": 197,
+    "severe": 79
+   },
+   "n": 276,
+   "global_p": 0.0055,
+   "global_statistic": 1.6159636782877032,
+   "inflammation_liver_holm": 0.0375,
+   "liver_renal_holm": 0.091,
+   "n_modules_holm": 1,
+   "n_edges_fwer": 2,
+   "edges": {
+    "ALT-GGT": {
+     "diff": 0.4025926076704355,
+     "p_maxT": 0.003
+    },
+    "GGT-UREA": {
+     "diff": 0.4156877077316571,
+     "p_maxT": 0.0215
+    }
+   }
+  },
+  "S2_reclassified": {
+   "counts": {
+    "nonsevere": 197,
+    "severe": 89
+   },
+   "n": 286,
+   "global_p": 0.016,
+   "global_statistic": 1.477064893743681,
+   "inflammation_liver_holm": 0.12,
+   "liver_renal_holm": 0.6565000000000001,
+   "n_modules_holm": 0,
+   "n_edges_fwer": 2,
+   "edges": {
+    "ALT-GGT": {
+     "diff": 0.38839861016767796,
+     "p_maxT": 0.009
+    },
+    "GGT-UREA": {
+     "diff": 0.39322045400162,
+     "p_maxT": 0.0385
+    }
+   }
+  }
+ }
+}

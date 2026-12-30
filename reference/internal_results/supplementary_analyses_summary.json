@@ -1,0 +1,576 @@
+{
+ "analysis": "Supplementary analyses P1, P2, P4, P7 (decision log D14)",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6"
+ },
+ "P1_CHE": {
+  "a_availability": {
+   "n_with": 154,
+   "n_without": 132,
+   "stage": {
+    "counts": {
+     "I/II": {
+      "with_CHE": 110,
+      "without_CHE": 97
+     },
+     "III": {
+      "with_CHE": 44,
+      "without_CHE": 35
+     }
+    },
+    "chi_square": 0.06506378617000526,
+    "df": 1,
+    "p": 0.798664369525584
+   },
+   "drug_type": {
+    "counts": {
+     "1": {
+      "with_CHE": 74,
+      "without_CHE": 116
+     },
+     "2": {
+      "with_CHE": 56,
+      "without_CHE": 8
+     },
+     "3": {
+      "with_CHE": 24,
+      "without_CHE": 8
+     }
+    },
+    "chi_square": 51.898997493734335,
+    "df": 2,
+    "p": 5.373730548312441e-12
+   },
+   "underlying_disease": {
+    "counts": {
+     "1": {
+      "with_CHE": 17,
+      "without_CHE": 14
+     },
+     "2": {
+      "with_CHE": 39,
+      "without_CHE": 36
+     },
+     "3": {
+      "with_CHE": 27,
+      "without_CHE": 33
+     },
+     "4": {
+      "with_CHE": 41,
+      "without_CHE": 24
+     },
+     "5": {
+      "with_CHE": 5,
+      "without_CHE": 10
+     },
+     "6": {
+      "with_CHE": 10,
+      "without_CHE": 6
+     },
+     "7": {
+      "with_CHE": 15,
+      "without_CHE": 9
+     }
+    },
+    "chi_square": 7.978042754736302,
+    "df": 6,
+    "p": 0.23971636865633544
+   },
+   "sex": {
+    "counts": {
+     "女": {
+      "with_CHE": 88,
+      "without_CHE": 67
+     },
+     "男": {
+      "with_CHE": 66,
+      "without_CHE": 65
+     }
+    },
+    "chi_square": 0.9243412952474744,
+    "df": 1,
+    "p": 0.33633766582078034
+   },
+   "age": {
+    "median_with": 67.0,
+    "median_without": 66.0,
+    "p_mann_whitney": 0.39956716004302617
+   },
+   "stage_III_on_recording": {
+    "beta": 0.38633371264218463,
+    "se": 0.3083674974075523,
+    "OR": 1.471575672289261,
+    "OR_ci95": [
+     0.804080833016298,
+     2.6931806733287686
+    ],
+    "p_wald": 0.2102656207241801,
+    "statistic": 1.5802628510392083,
+    "df": 1,
+    "p_lrt": 0.20872283599089844
+   }
+  },
+  "b_ipw": {
+   "unweighted_reference": {
+    "n": 154,
+    "n_nonsevere": 110,
+    "n_severe": 44,
+    "status": "PASS",
+    "beta": -0.6971240477495521,
+    "se": 0.22383382191418527,
+    "OR": 0.49801551503722824,
+    "OR_ci95": [
+     0.32115536262514877,
+     0.7722724951265505
+    ],
+    "p_wald": 0.0018427478963981636,
+    "statistic": 10.971654957393838,
+    "df": 1,
+    "p_lrt": 0.000925161009205882,
+    "dropped_redundant": []
+   },
+   "availability_model": "covariates + stage + ALB + log(1+ALT), all 286 patients",
+   "weights": {
+    "min": 0.5614871548807584,
+    "max": 2.789379672361579,
+    "effective_n": 127.94750670581135
+   },
+   "OR": 0.5008690018830646,
+   "OR_ci95_robust": [
+    0.3044147481245055,
+    0.82410513482984
+   ],
+   "p_wald_robust": 0.006500235846480512,
+   "note": "Robust variance ignores estimation of the weights"
+  },
+  "b_high_recording_drug_groups": {
+   "definition": "denosumab or both agents, CHE recorded",
+   "n": 80,
+   "status": "NOT_ESTIMABLE",
+   "reason": "complete or quasi-complete separation",
+   "dropped": []
+  },
+  "c_spearman_CHE_ALB": {
+   "rho": 0.6409782214274385,
+   "n": 154
+  },
+  "c_with_ALB": {
+   "n": 154,
+   "n_nonsevere": 110,
+   "n_severe": 44,
+   "status": "PASS",
+   "beta": -0.8056752803776706,
+   "se": 0.27353977777492716,
+   "OR": 0.44678611876936547,
+   "OR_ci95": [
+    0.2613738834287033,
+    0.7637252555856241
+   ],
+   "p_wald": 0.0032257085914817406,
+   "statistic": 9.396097325347483,
+   "df": 1,
+   "p_lrt": 0.002174478166195761,
+   "dropped_redundant": []
+  },
+  "c_with_ALB_ALT_GGT": {
+   "n": 154,
+   "n_nonsevere": 110,
+   "n_severe": 44,
+   "status": "PASS",
+   "beta": -0.8062510970638099,
+   "se": 0.27510453729378154,
+   "OR": 0.44652892592211546,
+   "OR_ci95": [
+    0.26042351166716454,
+    0.7656301092352481
+   ],
+   "p_wald": 0.003381903906441147,
+   "statistic": 9.309209738275683,
+   "df": 1,
+   "p_lrt": 0.002280048062847924,
+   "dropped_redundant": []
+  }
+ },
+ "P2_leukopenia": {
+  "a_by_local_sign": {
+   "pus": {
+    "stage_I_II": {
+     "present": {
+      "n": 134,
+      "leukopenia": 13,
+      "wbc_median": 5.779999999999999,
+      "wbc_q1": 4.335,
+      "wbc_q3": 7.1975
+     },
+     "absent": {
+      "n": 73,
+      "leukopenia": 13,
+      "wbc_median": 5.2,
+      "wbc_q1": 4.09,
+      "wbc_q3": 6.3
+     },
+     "wbc_mann_whitney_p_descriptive": 0.06528504740084409
+    },
+    "stage_III": {
+     "present": {
+      "n": 63,
+      "leukopenia": 0,
+      "wbc_median": 6.05,
+      "wbc_q1": 4.94,
+      "wbc_q3": 7.215
+     },
+     "absent": {
+      "n": 16,
+      "leukopenia": 0,
+      "wbc_median": 6.07,
+      "wbc_q1": 5.155,
+      "wbc_q3": 6.3925
+     },
+     "wbc_mann_whitney_p_descriptive": 0.5378528313546429
+    }
+   },
+   "gingival_swelling": {
+    "stage_I_II": {
+     "present": {
+      "n": 160,
+      "leukopenia": 19,
+      "wbc_median": 5.635,
+      "wbc_q1": 4.2,
+      "wbc_q3": 7.0249999999999995
+     },
+     "absent": {
+      "n": 47,
+      "leukopenia": 7,
+      "wbc_median": 5.37,
+      "wbc_q1": 4.325,
+      "wbc_q3": 6.37
+     },
+     "wbc_mann_whitney_p_descriptive": 0.585296610932359
+    },
+    "stage_III": {
+     "present": {
+      "n": 59,
+      "leukopenia": 0,
+      "wbc_median": 6.24,
+      "wbc_q1": 5.01,
+      "wbc_q3": 7.215
+     },
+     "absent": {
+      "n": 20,
+      "leukopenia": 0,
+      "wbc_median": 5.6850000000000005,
+      "wbc_q1": 5.105,
+      "wbc_q3": 6.445
+     },
+     "wbc_mann_whitney_p_descriptive": 0.3407157759349798
+    }
+   },
+   "fistula_any": {
+    "stage_I_II": {
+     "present": {
+      "n": 41,
+      "leukopenia": 5,
+      "wbc_median": 5.82,
+      "wbc_q1": 4.21,
+      "wbc_q3": 7.8
+     },
+     "absent": {
+      "n": 166,
+      "leukopenia": 21,
+      "wbc_median": 5.37,
+      "wbc_q1": 4.2,
+      "wbc_q3": 6.4875
+     },
+     "wbc_mann_whitney_p_descriptive": 0.14748009015418156
+    },
+    "stage_III": {
+     "present": {
+      "n": 45,
+      "leukopenia": 0,
+      "wbc_median": 6.24,
+      "wbc_q1": 4.9,
+      "wbc_q3": 7.06
+     },
+     "absent": {
+      "n": 34,
+      "leukopenia": 0,
+      "wbc_median": 6.035,
+      "wbc_q1": 5.125,
+      "wbc_q3": 7.1225000000000005
+     },
+     "wbc_mann_whitney_p_descriptive": 0.9250551209117793
+    }
+   }
+  },
+  "b_by_disease": {
+   "1": {
+    "n_nonsevere": 28,
+    "leukopenia_nonsevere": 2,
+    "n_severe": 3,
+    "leukopenia_severe": 0
+   },
+   "2": {
+    "n_nonsevere": 54,
+    "leukopenia_nonsevere": 15,
+    "n_severe": 21,
+    "leukopenia_severe": 0
+   },
+   "3": {
+    "n_nonsevere": 43,
+    "leukopenia_nonsevere": 0,
+    "n_severe": 17,
+    "leukopenia_severe": 0
+   },
+   "4": {
+    "n_nonsevere": 47,
+    "leukopenia_nonsevere": 2,
+    "n_severe": 18,
+    "leukopenia_severe": 0
+   },
+   "5": {
+    "n_nonsevere": 11,
+    "leukopenia_nonsevere": 2,
+    "n_severe": 4,
+    "leukopenia_severe": 0
+   },
+   "6": {
+    "n_nonsevere": 8,
+    "leukopenia_nonsevere": 3,
+    "n_severe": 8,
+    "leukopenia_severe": 0
+   },
+   "7": {
+    "n_nonsevere": 16,
+    "leukopenia_nonsevere": 2,
+    "n_severe": 8,
+    "leukopenia_severe": 0
+   }
+  },
+  "b_by_drug": {
+   "1": {
+    "n_nonsevere": 133,
+    "leukopenia_nonsevere": 15,
+    "n_severe": 57,
+    "leukopenia_severe": 0
+   },
+   "2": {
+    "n_nonsevere": 49,
+    "leukopenia_nonsevere": 6,
+    "n_severe": 15,
+    "leukopenia_severe": 0
+   },
+   "3": {
+    "n_nonsevere": 25,
+    "leukopenia_nonsevere": 5,
+    "n_severe": 7,
+    "leukopenia_severe": 0
+   }
+  },
+  "note": "Extraoral fistula, bone exposure and pathological fracture contribute to AAOMS staging; these descriptions are not adjusted models."
+ },
+ "P4_additional_covariates": {
+  "route_by_drug": {
+   "1": {
+    "1": 124,
+    "2": 64,
+    "3": 2,
+    "4": 0
+   },
+   "2": {
+    "1": 54,
+    "2": 4,
+    "3": 1,
+    "4": 5
+   },
+   "3": {
+    "1": 24,
+    "2": 6,
+    "3": 2,
+    "4": 0
+   }
+  },
+  "duration_months": {
+   "median": 6.0,
+   "q1": 3.0,
+   "q3": 12.0
+  },
+  "reference": {
+   "CHE": {
+    "n": 154,
+    "n_nonsevere": 110,
+    "n_severe": 44,
+    "status": "PASS",
+    "beta": -0.6971240477495521,
+    "se": 0.22383382191418527,
+    "OR": 0.49801551503722824,
+    "OR_ci95": [
+     0.32115536262514877,
+     0.7722724951265505
+    ],
+    "p_wald": 0.0018427478963981636,
+    "statistic": 10.971654957393838,
+    "df": 1,
+    "p_lrt": 0.000925161009205882,
+    "dropped_redundant": []
+   },
+   "leukopenia": {
+    "n": 286,
+    "OR": 0.03730785365863357,
+    "OR_profile_ci95": [
+     0.0002911742206057013,
+     0.28114080632030536
+    ],
+    "p": 9.27636660189006e-05,
+    "dropped_redundant": []
+   },
+   "neutropenia": {
+    "n": 284,
+    "OR": 0.30619303896812283,
+    "OR_profile_ci95": [
+     0.05894632220154092,
+     1.040253819265188
+    ],
+    "p": 0.058726791654887735,
+    "dropped_redundant": []
+   },
+   "GGTxUREA": {
+    "n": 274,
+    "n_nonsevere": 196,
+    "n_severe": 78,
+    "status": "PASS",
+    "beta": 0.4713844003695127,
+    "se": 0.16703085503224863,
+    "OR": 1.6022107597233974,
+    "OR_ci95": [
+     1.154895588360273,
+     2.2227804352583767
+    ],
+    "p_wald": 0.004770439784683584,
+    "statistic": 9.144344137907296,
+    "df": 1,
+    "p_lrt": 0.0024948805164341464,
+    "dropped_redundant": []
+   },
+   "ALTxUREA": {
+    "n": 286,
+    "n_nonsevere": 207,
+    "n_severe": 79,
+    "status": "PASS",
+    "beta": 0.39751615129714385,
+    "se": 0.14761151514294257,
+    "OR": 1.4881238289028633,
+    "OR_ci95": [
+     1.1142738062825188,
+     1.987404278609632
+    ],
+    "p_wald": 0.007081465607127163,
+    "statistic": 8.519034354736846,
+    "df": 1,
+    "p_lrt": 0.0035145092568431235,
+    "dropped_redundant": []
+   }
+  },
+  "extended": {
+   "CHE": {
+    "n": 154,
+    "n_nonsevere": 110,
+    "n_severe": 44,
+    "status": "PASS",
+    "beta": -0.6933318266228339,
+    "se": 0.23026304691473398,
+    "OR": 0.4999076854915733,
+    "OR_ci95": [
+     0.31833878376342944,
+     0.7850369064652152
+    ],
+    "p_wald": 0.0026035238625061463,
+    "statistic": 10.210819160054541,
+    "df": 1,
+    "p_lrt": 0.0013961914440951682,
+    "dropped_redundant": []
+   },
+   "leukopenia": {
+    "n": 286,
+    "OR": 0.040143326560572,
+    "OR_profile_ci95": [
+     0.0003099886018770499,
+     0.31324361631605224
+    ],
+    "p": 0.0002473917909026469,
+    "dropped_redundant": []
+   },
+   "neutropenia": {
+    "n": 284,
+    "OR": 0.36031174708147834,
+    "OR_profile_ci95": [
+     0.06884103672471144,
+     1.2431595336717791
+    ],
+    "p": 0.11265703990274555,
+    "dropped_redundant": []
+   },
+   "GGTxUREA": {
+    "n": 274,
+    "n_nonsevere": 196,
+    "n_severe": 78,
+    "status": "PASS",
+    "beta": 0.4378463835851522,
+    "se": 0.1712087837497358,
+    "OR": 1.5493668809520549,
+    "OR_ci95": [
+     1.1076972751256233,
+     2.167142400453098
+    ],
+    "p_wald": 0.010546311647749673,
+    "statistic": 7.510088882149091,
+    "df": 1,
+    "p_lrt": 0.006135434391020935,
+    "dropped_redundant": []
+   },
+   "ALTxUREA": {
+    "n": 286,
+    "n_nonsevere": 207,
+    "n_severe": 79,
+    "status": "PASS",
+    "beta": 0.39438180451160887,
+    "se": 0.15035292308225826,
+    "OR": 1.4834668348929416,
+    "OR_ci95": [
+     1.1048344340449385,
+     1.991858492471435
+    ],
+    "p_wald": 0.00871489157435,
+    "statistic": 8.03624101375192,
+    "df": 1,
+    "p_lrt": 0.00458505859944788,
+    "dropped_redundant": []
+   }
+  },
+  "note": "Extended covariates: reference covariates + standardized log(1 + disease duration) + route of administration (as recorded)."
+ },
+ "P7_duplicates": {
+  "n_rows": 286,
+  "exact_duplicate_rows": 0,
+  "identical_23_lab_vectors": 0,
+  "identical_clinical_key": 2,
+  "clinical_key_fields": [
+   "age",
+   "sex",
+   "indication",
+   "drug type",
+   "duration",
+   "route",
+   "site",
+   "stage"
+  ],
+  "sheet_rows_identical_clinical_key": [
+   39,
+   243
+  ],
+  "sheet_rows_identical_lab_vectors": []
+ }
+}

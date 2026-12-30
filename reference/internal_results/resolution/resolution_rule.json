@@ -1,0 +1,84 @@
+{
+ "part": "rule",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "rule": "|delta r| >= 0.30 within Holm-significant cross-domain modules, plus maxT-significant pairs",
+ "selected": [
+  [
+   "ALT",
+   "GGT"
+  ],
+  [
+   "ALT",
+   "UREA"
+  ],
+  [
+   "AST",
+   "UREA"
+  ],
+  [
+   "GGT",
+   "UREA"
+  ],
+  [
+   "NEUT#",
+   "ALT"
+  ],
+  [
+   "NEUT#",
+   "AST"
+  ],
+  [
+   "WBC",
+   "ALT"
+  ],
+  [
+   "WBC",
+   "AST"
+  ]
+ ],
+ "modules": [
+  [
+   "inflammation",
+   "liver"
+  ],
+  [
+   "liver",
+   "renal_metabolic"
+  ]
+ ],
+ "manuscript_pairs": [
+  [
+   "ALT",
+   "GGT"
+  ],
+  [
+   "GGT",
+   "UREA"
+  ],
+  [
+   "ALT",
+   "UREA"
+  ],
+  [
+   "AST",
+   "UREA"
+  ],
+  [
+   "NEUT#",
+   "AST"
+  ],
+  [
+   "NEUT#",
+   "ALT"
+  ],
+  [
+   "WBC",
+   "ALT"
+  ],
+  [
+   "WBC",
+   "AST"
+  ]
+ ],
+ "reproduces_manuscript": true
+}

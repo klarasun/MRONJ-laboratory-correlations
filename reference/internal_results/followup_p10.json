@@ -1,0 +1,1505 @@
+{
+ "part": "p10",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6"
+ },
+ "disputed_records": {
+  "sheet_rows": [
+   41,
+   65,
+   69,
+   76,
+   81,
+   118,
+   125,
+   129,
+   134,
+   204
+  ],
+  "leukopenia": 1,
+  "neutropenia": 0,
+  "che_recorded": 4
+ },
+ "scenarios": {
+  "S0_recorded": {
+   "counts": {
+    "nonsevere": 207,
+    "severe": 79
+   },
+   "table1_holm": {
+    "WBC": 0.8170665633070879,
+    "NEUT#": 0.8170665633070879,
+    "LYM%": 0.9681124265790535,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 1.0,
+    "RBC": 1.0,
+    "MCV": 1.0,
+    "RDW-CV": 0.06856514867201952,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.6191528143377587,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "single_lab_holm": {
+    "WBC": 1.0,
+    "NEUT#": 0.8466573613691207,
+    "LYM%": 1.0,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 1.0,
+    "RBC": 1.0,
+    "MCV": 0.8466573613691207,
+    "RDW-CV": 0.11109212459897075,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.28733704926836656,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "interactions": [
+    {
+     "pair": [
+      "ALT",
+      "GGT"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.344777979098892,
+     "OR_ci95": [
+      1.005651932125839,
+      1.7982641461708124
+     ],
+     "p_lrt": 0.015252445578849487,
+     "p_holm": 0.08184199416797011
+    },
+    {
+     "pair": [
+      "GGT",
+      "UREA"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.6022107597233974,
+     "OR_ci95": [
+      1.154895588360273,
+      2.2227804352583767
+     ],
+     "p_lrt": 0.0024948805164341464,
+     "p_holm": 0.01995904413147317
+    },
+    {
+     "pair": [
+      "ALT",
+      "UREA"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.4881238289028633,
+     "OR_ci95": [
+      1.1142738062825188,
+      1.987404278609632
+     ],
+     "p_lrt": 0.0035145092568431235,
+     "p_holm": 0.024601564797901865
+    },
+    {
+     "pair": [
+      "AST",
+      "UREA"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.32244247541862,
+     "OR_ci95": [
+      0.9819939318439994,
+      1.780921494603647
+     ],
+     "p_lrt": 0.054633103819538904,
+     "p_holm": 0.10926620763907781
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "AST"
+     ],
+     "n": 284,
+     "status": "PASS",
+     "OR": 1.5278095290669247,
+     "OR_ci95": [
+      1.07119628174291,
+      2.179060921785306
+     ],
+     "p_lrt": 0.013640332361328352,
+     "p_holm": 0.08184199416797011
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "ALT"
+     ],
+     "n": 284,
+     "status": "PASS",
+     "OR": 1.3099631596713472,
+     "OR_ci95": [
+      0.9818027629455972,
+      1.7478087702134786
+     ],
+     "p_lrt": 0.05895785098735654,
+     "p_holm": 0.10926620763907781
+    },
+    {
+     "pair": [
+      "WBC",
+      "ALT"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.3712994140995254,
+     "OR_ci95": [
+      1.0325245733485289,
+      1.8212274377269968
+     ],
+     "p_lrt": 0.022731087881811645,
+     "p_holm": 0.08184199416797011
+    },
+    {
+     "pair": [
+      "WBC",
+      "AST"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.4936102493152932,
+     "OR_ci95": [
+      1.0586130408994643,
+      2.1073531976936564
+     ],
+     "p_lrt": 0.01571309961857347,
+     "p_holm": 0.08184199416797011
+    }
+   ],
+   "extension": [
+    {
+     "measure": "CRP",
+     "n0": 121,
+     "n1": 40,
+     "OR": 1.1921596225319617,
+     "OR_ci95": [
+      0.8059618226637858,
+      1.763414253169203
+     ],
+     "p_lrt": 0.3784821487792509,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "SAA",
+     "n0": 48,
+     "n1": 21,
+     "OR": null,
+     "OR_ci95": null,
+     "p_lrt": null,
+     "p_holm": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    {
+     "measure": "ALP",
+     "n0": 207,
+     "n1": 79,
+     "OR": 1.1366936223455266,
+     "OR_ci95": [
+      0.8753956715346546,
+      1.475986725883468
+     ],
+     "p_lrt": 0.3379263430831897,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "CHE",
+     "n0": 110,
+     "n1": 44,
+     "OR": 0.49801551503722824,
+     "OR_ci95": [
+      0.32115536262514877,
+      0.7722724951265505
+     ],
+     "p_lrt": 0.000925161009205882,
+     "p_holm": 0.007401288073647056,
+     "status": "PASS"
+    },
+    {
+     "measure": "ALC",
+     "n0": 205,
+     "n1": 79,
+     "OR": 0.8450562095462754,
+     "OR_ci95": [
+      0.5231871220472416,
+      1.3649418481447952
+     ],
+     "p_lrt": 0.38014776473857803,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "NLR",
+     "n0": 205,
+     "n1": 79,
+     "OR": 1.310932906752461,
+     "OR_ci95": [
+      0.9915602595695817,
+      1.7331726129811276
+     ],
+     "p_lrt": 0.05679026334952592,
+     "p_holm": 0.39753184344668147,
+     "status": "PASS"
+    },
+    {
+     "measure": "eGFR_recorded",
+     "n0": 179,
+     "n1": 57,
+     "OR": 0.9655873826981509,
+     "OR_ci95": [
+      0.6502811007999111,
+      1.433778395956718
+     ],
+     "p_lrt": 0.8623066284927332,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "PNI",
+     "n0": 205,
+     "n1": 79,
+     "OR": 0.7709394552139728,
+     "OR_ci95": [
+      0.5160122336680003,
+      1.1518092107638236
+     ],
+     "p_lrt": 0.14831165436133006,
+     "p_holm": 0.8898699261679803,
+     "status": "PASS"
+    }
+   ],
+   "firth": {
+    "all": [
+     {
+      "flag": "leukopenia",
+      "n": 286,
+      "flag_nonsevere": 26,
+      "n_nonsevere": 207,
+      "flag_severe": 0,
+      "n_severe": 79,
+      "beta": -3.288551420644952,
+      "OR": 0.03730785365863357,
+      "OR_profile_ci95": [
+       0.0002911742206057013,
+       0.28114080632030536
+      ],
+      "penalized_LRT": 15.278555477477823,
+      "p": 9.27636660189006e-05,
+      "iterations": 11,
+      "max_score": 1.0729502139192326e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.0001855273320378012,
+      "p_bonferroni_13": 0.0012059276582457078
+     },
+     {
+      "flag": "neutropenia",
+      "n": 284,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 205,
+      "flag_severe": 2,
+      "n_severe": 79,
+      "beta": -1.1835395296285833,
+      "OR": 0.30619303896812283,
+      "OR_profile_ci95": [
+       0.05894632220154092,
+       1.040253819265188
+      ],
+      "penalized_LRT": 3.5729811720536304,
+      "p": 0.058726791654887735,
+      "iterations": 10,
+      "max_score": 2.1154056284444778e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.058726791654887735,
+      "p_bonferroni_13": 0.7634482915135405
+     }
+    ],
+    "stage_II_III": [
+     {
+      "flag": "leukopenia",
+      "n": 278,
+      "flag_nonsevere": 25,
+      "n_nonsevere": 199,
+      "flag_severe": 0,
+      "n_severe": 79,
+      "beta": -3.2697254639650737,
+      "OR": 0.038016862641369185,
+      "OR_profile_ci95": [
+       0.0002966910505031218,
+       0.28680139925232806
+      ],
+      "penalized_LRT": 14.946449885044103,
+      "p": 0.00011060598104267416,
+      "iterations": 11,
+      "max_score": 6.256595241893592e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.0002212119620853483,
+      "p_bonferroni_13": 0.0014378777535547641
+     },
+     {
+      "flag": "neutropenia",
+      "n": 276,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 197,
+      "flag_severe": 2,
+      "n_severe": 79,
+      "beta": -1.253420086249535,
+      "OR": 0.28552659945726316,
+      "OR_profile_ci95": [
+       0.05485780445006755,
+       0.9734173481365688
+      ],
+      "penalized_LRT": 4.030561403851436,
+      "p": 0.04468306946219905,
+      "iterations": 10,
+      "max_score": 1.9820911578705136e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.04468306946219905,
+      "p_bonferroni_13": 0.5808799030085876
+     }
+    ],
+    "malignancy_only": [
+     {
+      "flag": "leukopenia",
+      "n": 255,
+      "flag_nonsevere": 24,
+      "n_nonsevere": 179,
+      "flag_severe": 0,
+      "n_severe": 76,
+      "beta": -3.2728167931849397,
+      "OR": 0.03789952146658521,
+      "OR_profile_ci95": [
+       0.00029569830513830704,
+       0.2862064119612963
+      ],
+      "penalized_LRT": 14.962555711559844,
+      "p": 0.00010966586943038981,
+      "iterations": 11,
+      "max_score": 4.4951056765718533e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.00021933173886077962,
+      "p_bonferroni_13": 0.0014256563025950675
+     },
+     {
+      "flag": "neutropenia",
+      "n": 254,
+      "flag_nonsevere": 19,
+      "n_nonsevere": 178,
+      "flag_severe": 1,
+      "n_severe": 76,
+      "beta": -1.7552303848669926,
+      "OR": 0.1728674116680616,
+      "OR_profile_ci95": [
+       0.01862525099085253,
+       0.7287396409119039
+      ],
+      "penalized_LRT": 6.11607958370837,
+      "p": 0.013395757126189536,
+      "iterations": 10,
+      "max_score": 1.8378570887378487e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.013395757126189536,
+      "p_bonferroni_13": 0.17414484264046395
+     }
+    ],
+    "leukopenia_prevalence_difference_severe_minus_nonsevere": {
+     "difference": -0.12560386473429952,
+     "ci95_newcombe": [
+      -0.1776751057726854,
+      -0.06537895995211852
+     ]
+    }
+   }
+  },
+  "S1_excluded": {
+   "counts": {
+    "nonsevere": 197,
+    "severe": 79
+   },
+   "table1_holm": {
+    "WBC": 0.780571662373229,
+    "NEUT#": 0.916906825554057,
+    "LYM%": 0.8322872510351932,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 1.0,
+    "RBC": 1.0,
+    "MCV": 1.0,
+    "RDW-CV": 0.058112717189516834,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.49440964270606,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "single_lab_holm": {
+    "WBC": 1.0,
+    "NEUT#": 1.0,
+    "LYM%": 1.0,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 1.0,
+    "RBC": 1.0,
+    "MCV": 1.0,
+    "RDW-CV": 0.10136363016937763,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.1295472141029881,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "interactions": [
+    {
+     "pair": [
+      "ALT",
+      "GGT"
+     ],
+     "n": 264,
+     "status": "PASS",
+     "OR": 1.4019866237590763,
+     "OR_ci95": [
+      1.02574012106056,
+      1.9162421873164952
+     ],
+     "p_lrt": 0.009995902873296787,
+     "p_holm": 0.06303944544878133
+    },
+    {
+     "pair": [
+      "GGT",
+      "UREA"
+     ],
+     "n": 264,
+     "status": "PASS",
+     "OR": 1.5782455509741284,
+     "OR_ci95": [
+      1.1315584563544376,
+      2.2012641107331525
+     ],
+     "p_lrt": 0.003906927922145829,
+     "p_holm": 0.03125542337716663
+    },
+    {
+     "pair": [
+      "ALT",
+      "UREA"
+     ],
+     "n": 276,
+     "status": "PASS",
+     "OR": 1.4104521464833293,
+     "OR_ci95": [
+      1.0590990662398618,
+      1.8783656042511159
+     ],
+     "p_lrt": 0.01216910834559066,
+     "p_holm": 0.06303944544878133
+    },
+    {
+     "pair": [
+      "AST",
+      "UREA"
+     ],
+     "n": 276,
+     "status": "PASS",
+     "OR": 1.2695880852386525,
+     "OR_ci95": [
+      0.9413670613693225,
+      1.712248040456534
+     ],
+     "p_lrt": 0.1051998349644174,
+     "p_holm": 0.1051998349644174
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "AST"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.5155424565744686,
+     "OR_ci95": [
+      1.0541303039668017,
+      2.178923164466877
+     ],
+     "p_lrt": 0.0182513745445339,
+     "p_holm": 0.06303944544878133
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "ALT"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.3560139042719417,
+     "OR_ci95": [
+      1.010308569901464,
+      1.8200119877812886
+     ],
+     "p_lrt": 0.035742578625809075,
+     "p_holm": 0.07148515725161815
+    },
+    {
+     "pair": [
+      "WBC",
+      "ALT"
+     ],
+     "n": 276,
+     "status": "PASS",
+     "OR": 1.4458228383941394,
+     "OR_ci95": [
+      1.0791608822698564,
+      1.9370639858861716
+     ],
+     "p_lrt": 0.009005635064111618,
+     "p_holm": 0.06303944544878133
+    },
+    {
+     "pair": [
+      "WBC",
+      "AST"
+     ],
+     "n": 276,
+     "status": "PASS",
+     "OR": 1.539589828893638,
+     "OR_ci95": [
+      1.0745537411970565,
+      2.2058802183241
+     ],
+     "p_lrt": 0.012504126780409285,
+     "p_holm": 0.06303944544878133
+    }
+   ],
+   "extension": [
+    {
+     "measure": "CRP",
+     "n0": 117,
+     "n1": 40,
+     "OR": 1.234299499574591,
+     "OR_ci95": [
+      0.8281316993800981,
+      1.8396775003184944
+     ],
+     "p_lrt": 0.3000809274981764,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "SAA",
+     "n0": 46,
+     "n1": 21,
+     "OR": null,
+     "OR_ci95": null,
+     "p_lrt": null,
+     "p_holm": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    {
+     "measure": "ALP",
+     "n0": 197,
+     "n1": 79,
+     "OR": 1.1493245920376942,
+     "OR_ci95": [
+      0.8816650090543463,
+      1.4982414004151416
+     ],
+     "p_lrt": 0.3042164570504295,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "CHE",
+     "n0": 106,
+     "n1": 44,
+     "OR": 0.44826870931964163,
+     "OR_ci95": [
+      0.2801129035336599,
+      0.7173708644626958
+     ],
+     "p_lrt": 0.00029581307774615405,
+     "p_holm": 0.0023665046219692324,
+     "status": "PASS"
+    },
+    {
+     "measure": "ALC",
+     "n0": 195,
+     "n1": 79,
+     "OR": 0.8121171741154262,
+     "OR_ci95": [
+      0.47400702931329375,
+      1.3914019491413656
+     ],
+     "p_lrt": 0.3186865738611296,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "NLR",
+     "n0": 195,
+     "n1": 79,
+     "OR": 1.3175012199882201,
+     "OR_ci95": [
+      0.9922083688383346,
+      1.7494404594699322
+     ],
+     "p_lrt": 0.05590534377201453,
+     "p_holm": 0.39133740640410175,
+     "status": "PASS"
+    },
+    {
+     "measure": "eGFR_recorded",
+     "n0": 169,
+     "n1": 57,
+     "OR": 0.8982840815446911,
+     "OR_ci95": [
+      0.5999806069028262,
+      1.3449006215750543
+     ],
+     "p_lrt": 0.6030824446895222,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "PNI",
+     "n0": 195,
+     "n1": 79,
+     "OR": 0.7354760099872238,
+     "OR_ci95": [
+      0.48391819311395257,
+      1.1178024900984669
+     ],
+     "p_lrt": 0.10200048574932415,
+     "p_holm": 0.6120029144959449,
+     "status": "PASS"
+    }
+   ],
+   "firth": {
+    "all": [
+     {
+      "flag": "leukopenia",
+      "n": 276,
+      "flag_nonsevere": 25,
+      "n_nonsevere": 197,
+      "flag_severe": 0,
+      "n_severe": 79,
+      "beta": -3.3758013085639678,
+      "OR": 0.03419071002313476,
+      "OR_profile_ci95": [
+       0.00026492439491015876,
+       0.26411696543979013
+      ],
+      "penalized_LRT": 15.799186148531192,
+      "p": 7.043279792269564e-05,
+      "iterations": 11,
+      "max_score": 1.2075981924500323e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.00014086559584539128,
+      "p_bonferroni_13": 0.0009156263729950434
+     },
+     {
+      "flag": "neutropenia",
+      "n": 274,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 195,
+      "flag_severe": 2,
+      "n_severe": 79,
+      "beta": -1.2429242206328428,
+      "OR": 0.288539230704815,
+      "OR_profile_ci95": [
+       0.05541282419485136,
+       0.9846606572367167
+      ],
+      "penalized_LRT": 3.949210050937893,
+      "p": 0.04689337610305847,
+      "iterations": 10,
+      "max_score": 1.7189755174840116e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.04689337610305847,
+      "p_bonferroni_13": 0.6096138893397601
+     }
+    ],
+    "stage_II_III": [
+     {
+      "flag": "leukopenia",
+      "n": 268,
+      "flag_nonsevere": 24,
+      "n_nonsevere": 189,
+      "flag_severe": 0,
+      "n_severe": 79,
+      "beta": -3.3152046625252676,
+      "OR": 0.03632661312011064,
+      "OR_profile_ci95": [
+       0.0002828712738557113,
+       0.2771312790909281
+      ],
+      "penalized_LRT": 15.196811845579361,
+      "p": 9.686682306579377e-05,
+      "iterations": 11,
+      "max_score": 4.8040293965101455e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.00019373364613158755,
+      "p_bonferroni_13": 0.0012592686998553191
+     },
+     {
+      "flag": "neutropenia",
+      "n": 266,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 187,
+      "flag_severe": 2,
+      "n_severe": 79,
+      "beta": -1.3290757756065514,
+      "OR": 0.26472181062804934,
+      "OR_profile_ci95": [
+       0.050621778908963855,
+       0.9091402242029232
+      ],
+      "penalized_LRT": 4.528837196827396,
+      "p": 0.03332825605125264,
+      "iterations": 10,
+      "max_score": 1.5348927684399882e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.03332825605125264,
+      "p_bonferroni_13": 0.43326732866628437
+     }
+    ],
+    "malignancy_only": [
+     {
+      "flag": "leukopenia",
+      "n": 246,
+      "flag_nonsevere": 23,
+      "n_nonsevere": 170,
+      "flag_severe": 0,
+      "n_severe": 76,
+      "beta": -3.356877450699239,
+      "OR": 0.034843891019506364,
+      "OR_profile_ci95": [
+       0.0002700301756284157,
+       0.26936669174784456
+      ],
+      "penalized_LRT": 15.467509248519491,
+      "p": 8.39357363557472e-05,
+      "iterations": 11,
+      "max_score": 5.6354601540853366e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.0001678714727114944,
+      "p_bonferroni_13": 0.0010911645726247136
+     },
+     {
+      "flag": "neutropenia",
+      "n": 245,
+      "flag_nonsevere": 19,
+      "n_nonsevere": 169,
+      "flag_severe": 1,
+      "n_severe": 76,
+      "beta": -1.8174826947945686,
+      "OR": 0.16243413299561166,
+      "OR_profile_ci95": [
+       0.01748151534503157,
+       0.687244691939855
+      ],
+      "penalized_LRT": 6.597848276215757,
+      "p": 0.010210208445755667,
+      "iterations": 10,
+      "max_score": 1.5259282726276524e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.010210208445755667,
+      "p_bonferroni_13": 0.13273270979482366
+     }
+    ],
+    "leukopenia_prevalence_difference_severe_minus_nonsevere": {
+     "difference": -0.12690355329949238,
+     "ci95_newcombe": [
+      -0.18062465901207297,
+      -0.06602254104965044
+     ]
+    }
+   }
+  },
+  "S2_reclassified": {
+   "counts": {
+    "nonsevere": 197,
+    "severe": 89
+   },
+   "table1_holm": {
+    "WBC": 0.9117876583998007,
+    "NEUT#": 1.0,
+    "LYM%": 0.7183862847212956,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 0.7623938137219467,
+    "RBC": 1.0,
+    "MCV": 1.0,
+    "RDW-CV": 0.07311522108487847,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.5273493266739959,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "single_lab_holm": {
+    "WBC": 1.0,
+    "NEUT#": 1.0,
+    "LYM%": 1.0,
+    "MONO%": 1.0,
+    "ALB": 1.0,
+    "PA": 1.0,
+    "GLB": 1.0,
+    "HGB": 0.35773438445001654,
+    "RBC": 1.0,
+    "MCV": 1.0,
+    "RDW-CV": 0.05925018243871468,
+    "PT": 1.0,
+    "APTT": 1.0,
+    "FIB": 1.0,
+    "PLT": 1.0,
+    "ALT": 1.0,
+    "AST": 1.0,
+    "GGT": 1.0,
+    "TBIL": 1.0,
+    "CREA": 0.2556679542795331,
+    "UREA": 1.0,
+    "UA": 1.0,
+    "GLU": 1.0
+   },
+   "interactions": [
+    {
+     "pair": [
+      "ALT",
+      "GGT"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.4408934707380565,
+     "OR_ci95": [
+      1.060032251960902,
+      1.9585951183796053
+     ],
+     "p_lrt": 0.0055753229740783065,
+     "p_holm": 0.03902726081854815
+    },
+    {
+     "pair": [
+      "GGT",
+      "UREA"
+     ],
+     "n": 274,
+     "status": "PASS",
+     "OR": 1.500892686237565,
+     "OR_ci95": [
+      1.0921180593942277,
+      2.0626697235012506
+     ],
+     "p_lrt": 0.007706450795283862,
+     "p_holm": 0.04623870477170317
+    },
+    {
+     "pair": [
+      "ALT",
+      "UREA"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.2582602255234079,
+     "OR_ci95": [
+      0.9722759605232413,
+      1.628363612201406
+     ],
+     "p_lrt": 0.07270096575254072,
+     "p_holm": 0.14540193150508143
+    },
+    {
+     "pair": [
+      "AST",
+      "UREA"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.161703102103078,
+     "OR_ci95": [
+      0.8795694380709745,
+      1.5343349132226394
+     ],
+     "p_lrt": 0.282808122698868,
+     "p_holm": 0.282808122698868
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "AST"
+     ],
+     "n": 284,
+     "status": "PASS",
+     "OR": 1.4168076471802515,
+     "OR_ci95": [
+      1.0120648953465616,
+      1.9834142240661994
+     ],
+     "p_lrt": 0.03495889869993105,
+     "p_holm": 0.10487669609979317
+    },
+    {
+     "pair": [
+      "NEUT#",
+      "ALT"
+     ],
+     "n": 284,
+     "status": "PASS",
+     "OR": 1.4123608685240387,
+     "OR_ci95": [
+      1.057007360615715,
+      1.8871800682409738
+     ],
+     "p_lrt": 0.014974927868286227,
+     "p_holm": 0.07487463934143113
+    },
+    {
+     "pair": [
+      "WBC",
+      "ALT"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.5044473188901006,
+     "OR_ci95": [
+      1.1259283549919543,
+      2.0102182570326916
+     ],
+     "p_lrt": 0.003342166159391182,
+     "p_holm": 0.026737329275129455
+    },
+    {
+     "pair": [
+      "WBC",
+      "AST"
+     ],
+     "n": 286,
+     "status": "PASS",
+     "OR": 1.4469025653080714,
+     "OR_ci95": [
+      1.0380772443728388,
+      2.016735310251306
+     ],
+     "p_lrt": 0.022694495683776753,
+     "p_holm": 0.09077798273510701
+    }
+   ],
+   "extension": [
+    {
+     "measure": "CRP",
+     "n0": 117,
+     "n1": 44,
+     "OR": 1.2516376834926675,
+     "OR_ci95": [
+      0.8468046773289553,
+      1.8500097279579863
+     ],
+     "p_lrt": 0.25886446381385214,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "SAA",
+     "n0": 46,
+     "n1": 23,
+     "OR": null,
+     "OR_ci95": null,
+     "p_lrt": null,
+     "p_holm": null,
+     "status": "NOT_ESTIMABLE"
+    },
+    {
+     "measure": "ALP",
+     "n0": 197,
+     "n1": 89,
+     "OR": 1.1384736672633322,
+     "OR_ci95": [
+      0.8801169364860425,
+      1.4726705478784694
+     ],
+     "p_lrt": 0.3231379066070908,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "CHE",
+     "n0": 106,
+     "n1": 48,
+     "OR": 0.4404864462813765,
+     "OR_ci95": [
+      0.2771579808382,
+      0.700063944652802
+     ],
+     "p_lrt": 0.0001670788190731645,
+     "p_holm": 0.001336630552585316,
+     "status": "PASS"
+    },
+    {
+     "measure": "ALC",
+     "n0": 195,
+     "n1": 89,
+     "OR": 0.7929864779954745,
+     "OR_ci95": [
+      0.4597750542084077,
+      1.3676852376567412
+     ],
+     "p_lrt": 0.26822433868688217,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "NLR",
+     "n0": 195,
+     "n1": 89,
+     "OR": 1.2794088755962145,
+     "OR_ci95": [
+      0.9741252429412623,
+      1.6803661365061973
+     ],
+     "p_lrt": 0.07553275387789053,
+     "p_holm": 0.45319652326734317,
+     "status": "PASS"
+    },
+    {
+     "measure": "eGFR_recorded",
+     "n0": 169,
+     "n1": 67,
+     "OR": 0.8676969547218222,
+     "OR_ci95": [
+      0.5928687603717863,
+      1.2699235573845784
+     ],
+     "p_lrt": 0.4658815754452995,
+     "p_holm": 1.0,
+     "status": "PASS"
+    },
+    {
+     "measure": "PNI",
+     "n0": 195,
+     "n1": 89,
+     "OR": 0.70265086171844,
+     "OR_ci95": [
+      0.46588624777774307,
+      1.059739873904157
+     ],
+     "p_lrt": 0.05757991570767799,
+     "p_holm": 0.4030594099537459,
+     "status": "PASS"
+    }
+   ],
+   "firth": {
+    "all": [
+     {
+      "flag": "leukopenia",
+      "n": 286,
+      "flag_nonsevere": 25,
+      "n_nonsevere": 197,
+      "flag_severe": 1,
+      "n_severe": 89,
+      "beta": -2.3574604837219755,
+      "OR": 0.09466030961273611,
+      "OR_profile_ci95": [
+       0.010129836056945913,
+       0.39694579157806703
+      ],
+      "penalized_LRT": 12.771585993870417,
+      "p": 0.0003519243258617542,
+      "iterations": 10,
+      "max_score": 2.3228513557072006e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.0007038486517235084,
+      "p_bonferroni_13": 0.004575016236202804
+     },
+     {
+      "flag": "neutropenia",
+      "n": 284,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 195,
+      "flag_severe": 2,
+      "n_severe": 89,
+      "beta": -1.3362932200372257,
+      "OR": 0.26281807399098317,
+      "OR_profile_ci95": [
+       0.05051334863039952,
+       0.8944155253919588
+      ],
+      "penalized_LRT": 4.661508402133961,
+      "p": 0.030846081505287115,
+      "iterations": 10,
+      "max_score": 7.871592266894822e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.030846081505287115,
+      "p_bonferroni_13": 0.4009990595687325
+     }
+    ],
+    "stage_II_III": [
+     {
+      "flag": "leukopenia",
+      "n": 278,
+      "flag_nonsevere": 24,
+      "n_nonsevere": 189,
+      "flag_severe": 1,
+      "n_severe": 89,
+      "beta": -2.303281523042789,
+      "OR": 0.09993038124023762,
+      "OR_profile_ci95": [
+       0.010781724662840643,
+       0.41626963266052924
+      ],
+      "penalized_LRT": 12.136030864529232,
+      "p": 0.0004945692286281977,
+      "iterations": 10,
+      "max_score": 2.0913676346268062e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.0009891384572563954,
+      "p_bonferroni_13": 0.00642939997216657
+     },
+     {
+      "flag": "neutropenia",
+      "n": 276,
+      "flag_nonsevere": 21,
+      "n_nonsevere": 187,
+      "flag_severe": 2,
+      "n_severe": 89,
+      "beta": -1.4238985459704085,
+      "OR": 0.24077351817042475,
+      "OR_profile_ci95": [
+       0.04605652410212239,
+       0.8250927764880858
+      ],
+      "penalized_LRT": 5.302155898420494,
+      "p": 0.02129904635711934,
+      "iterations": 10,
+      "max_score": 7.248024402883857e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=男",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=1",
+       "underlying_disease=7",
+       "underlying_disease=5",
+       "underlying_disease=6",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.02129904635711934,
+      "p_bonferroni_13": 0.2768876026425514
+     }
+    ],
+    "malignancy_only": [
+     {
+      "flag": "leukopenia",
+      "n": 255,
+      "flag_nonsevere": 23,
+      "n_nonsevere": 170,
+      "flag_severe": 1,
+      "n_severe": 85,
+      "beta": -2.338573943494034,
+      "OR": 0.09646510488000448,
+      "OR_profile_ci95": [
+       0.010320869784822946,
+       0.40542235757728645
+      ],
+      "penalized_LRT": 12.429332184094903,
+      "p": 0.000422643002619758,
+      "iterations": 10,
+      "max_score": 1.8927198697227254e-10,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.000845286005239516,
+      "p_bonferroni_13": 0.0054943590340568536
+     },
+     {
+      "flag": "neutropenia",
+      "n": 254,
+      "flag_nonsevere": 19,
+      "n_nonsevere": 169,
+      "flag_severe": 1,
+      "n_severe": 85,
+      "beta": -1.9056392713654127,
+      "OR": 0.1487275349712249,
+      "OR_profile_ci95": [
+       0.016003320688810215,
+       0.6288727525726383
+      ],
+      "penalized_LRT": 7.39336995057937,
+      "p": 0.006546472271046649,
+      "iterations": 10,
+      "max_score": 8.291001218907468e-11,
+      "context_terms": [
+       "intercept",
+       "age",
+       "sex=女",
+       "underlying_disease=4",
+       "underlying_disease=3",
+       "underlying_disease=7",
+       "underlying_disease=6",
+       "underlying_disease=5",
+       "drug_type=2",
+       "drug_type=3"
+      ],
+      "p_holm_2": 0.006546472271046649,
+      "p_bonferroni_13": 0.08510413952360643
+     }
+    ],
+    "leukopenia_prevalence_difference_severe_minus_nonsevere": {
+     "difference": -0.1156675982433126,
+     "ci95_newcombe": [
+      -0.17017920689551536,
+      -0.052217214507951984
+     ]
+    }
+   }
+  }
+ }
+}

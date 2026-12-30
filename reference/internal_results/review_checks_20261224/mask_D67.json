@@ -1,0 +1,113 @@
+{
+ "rule": "D67",
+ "flagged_rows": [
+  47,
+  54,
+  95,
+  105,
+  111,
+  127,
+  136,
+  195,
+  224
+ ],
+ "masked": {
+  "LYM_MONO_pct": [
+   54,
+   95,
+   111,
+   224
+  ],
+  "NEUT_abs": [
+   127,
+   136
+  ],
+  "ALC": [
+   47,
+   105,
+   111,
+   195,
+   224
+  ]
+ },
+ "single_lab_min_holm": 0.11109212459897075,
+ "single_lab_selected": {
+  "NEUT#": {
+   "OR": 1.3639380507677168,
+   "p_holm": 0.9987097921784827
+  },
+  "LYM%": {
+   "OR": 0.7816685370112038,
+   "p_holm": 1.0
+  },
+  "MONO%": {
+   "OR": 1.0247787784042832,
+   "p_holm": 1.0
+  },
+  "WBC": {
+   "OR": 1.214116540392181,
+   "p_holm": 1.0
+  },
+  "RDW-CV": {
+   "OR": 1.4594360535380009,
+   "p_holm": 0.11109212459897075
+  }
+ },
+ "global_p_nominal_1999": 0.005,
+ "global_statistic": 1.6438317730797294,
+ "leukocyte_hepatic_statistic": 4.19436177599689,
+ "pairs": {
+  "ALT-GGT": {
+   "diff": 0.38341332860658134,
+   "p_maxT": 0.0025
+  },
+  "GGT-UREA": {
+   "diff": 0.4021593241208722,
+   "p_maxT": 0.0385
+  }
+ },
+ "modules": {
+  "inflammation-liver": 0.0225,
+  "liver-renal_metabolic": 0.049,
+  "hematopoiesis-nutrition": 0.1235
+ },
+ "neutropenia": {
+  "n": 282,
+  "flag_nonsevere": 20,
+  "n_nonsevere": 203,
+  "flag_severe": 2,
+  "n_severe": 79,
+  "beta": -1.1455635089849658,
+  "OR": 0.3180446462688136,
+  "OR_profile_ci95": [
+   0.06103324071980149,
+   1.0868671945035921
+  ],
+  "penalized_LRT": 3.291161210544658,
+  "p": 0.06965374521292315,
+  "iterations": 10,
+  "max_score": 2.905732876534728e-10
+ },
+ "extension": {
+  "CHE": {
+   "OR": 0.49801551503722824,
+   "p_holm": 0.007401288073647056,
+   "status": "PASS"
+  },
+  "ALC": {
+   "OR": 0.9616149624467224,
+   "p_holm": 1.0,
+   "status": "PASS"
+  },
+  "NLR": {
+   "OR": 1.265494409485407,
+   "p_holm": 0.7008014522903799,
+   "status": "PASS"
+  },
+  "PNI": {
+   "OR": 0.8401046246561804,
+   "p_holm": 1.0,
+   "status": "PASS"
+  }
+ }
+}

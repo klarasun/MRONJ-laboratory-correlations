@@ -1,0 +1,7014 @@
+{
+  "experiment": "Clinical Characterization of Differential Physiological Biomarkers",
+  "settings": {
+    "candidate_pairs": [
+      [
+        "ALT",
+        "GGT"
+      ],
+      [
+        "GGT",
+        "UREA"
+      ],
+      [
+        "ALT",
+        "UREA"
+      ],
+      [
+        "AST",
+        "UREA"
+      ],
+      [
+        "NEUT#",
+        "AST"
+      ],
+      [
+        "NEUT#",
+        "ALT"
+      ],
+      [
+        "WBC",
+        "ALT"
+      ],
+      [
+        "WBC",
+        "AST"
+      ]
+    ],
+    "context": [
+      "age",
+      "sex",
+      "underlying_disease",
+      "drug_type"
+    ],
+    "primary": "pair-complete unpenalized logistic MLE; context + standardized transformed labs versus same main effects + product",
+    "multiplicity": "Holm within each family: 23 descriptive, 23 single lab, 8 primary pairs, 8 quadratic pairs, 8 per sensitivity; BH exploratory",
+    "min_class_count": 15,
+    "winsor_quantiles": [
+      0.01,
+      0.99
+    ],
+    "influence_removal": "top ceil(1% of pair-complete sample) by absolute approximate interaction DFBETA",
+    "scale": "full pair-complete pooled mean/SD held fixed in sensitivity analyses"
+  },
+  "notes": [
+    "All candidate pairs selected after prior exploration of this same cohort; even adjusted p-values are exploratory, not independent confirmation. No classifier fitting, prediction claim, causal or prospective inference.",
+    "Descriptive laboratory statistics on original scale (inverse log1p); regression uses data.py transforms and pooled standardization. OR per one unit of standardized lab for single-lab models; interaction OR is exp(beta_product), a ratio of conditional odds ratios for one-SD changes, not an unconditional risk ratio. Linear-model main effects at other lab mean. Quadratic-model main effect coefficients reported without discrete OR interpretation. Quadratic main effects allow curvature; not a comprehensive nonlinear model.",
+    "Complete observed labs and all four contexts for each nested model, same rows for reduced and full models. Reference levels based on subgroup frequencies; no outcome-dependent category pooling. Unestimable/separated/ill-conditioned models reported rather than silently penalized. Small events-per-parameter values warrant caution. Wald intervals are nominal; LRT p-values adjusted within each family. No across-family multiplicity claim.",
+    "Malignancy codes 2–7 and drug codes 1/2/3 follow workbook mapping. Subgroup estimates are descriptive robustness checks, not formal heterogeneity tests. Influence deletion is outcome-informed diagnostic only. Residual Pearson correlations in each regression sample are descriptive and not a repeat of full-network inference. Laboratory timing and duplicate columns require verification."
+  ],
+  "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+  "n_eligible": 286,
+  "stage_counts": {
+    "0": 0,
+    "1": 8,
+    "2": 199,
+    "3": 79
+  },
+  "binary_counts": {
+    "0": 207,
+    "1": 79
+  },
+  "measurement_timing_verified": false,
+  "duplicate_lab_header_checks": {
+    "白蛋白__dup2": {
+      "feature": "ALB",
+      "selected_column": "白蛋白",
+      "n_selected": 286,
+      "n_duplicate": 275,
+      "n_overlap": 275,
+      "n_disagree": 0
+    },
+    "血红蛋白g/L__dup2": {
+      "feature": "HGB",
+      "selected_column": "血红蛋白g/L",
+      "n_selected": 286,
+      "n_duplicate": 286,
+      "n_overlap": 286,
+      "n_disagree": 0
+    },
+    "红细胞计数*1012/L__dup2": {
+      "feature": "RBC",
+      "selected_column": "红细胞计数*1012/L",
+      "n_selected": 286,
+      "n_duplicate": 286,
+      "n_overlap": 286,
+      "n_disagree": 0
+    },
+    "纤维蛋白原__dup2": {
+      "feature": "FIB",
+      "selected_column": "纤维蛋白原",
+      "n_selected": 286,
+      "n_duplicate": 270,
+      "n_overlap": 270,
+      "n_disagree": 0
+    },
+    "丙氨酸氨基转移酶__dup2": {
+      "feature": "ALT",
+      "selected_column": "丙氨酸氨基转移酶",
+      "n_selected": 286,
+      "n_duplicate": 276,
+      "n_overlap": 276,
+      "n_disagree": 1
+    },
+    "天门冬氨酸氨基转移酶__dup2": {
+      "feature": "AST",
+      "selected_column": "天门冬氨酸氨基转移酶",
+      "n_selected": 286,
+      "n_duplicate": 276,
+      "n_overlap": 276,
+      "n_disagree": 1
+    },
+    "血清肌酐__dup2": {
+      "feature": "CREA",
+      "selected_column": "血清肌酐",
+      "n_selected": 286,
+      "n_duplicate": 275,
+      "n_overlap": 275,
+      "n_disagree": 0
+    },
+    "尿素__dup2": {
+      "feature": "UREA",
+      "selected_column": "尿素",
+      "n_selected": 286,
+      "n_duplicate": 275,
+      "n_overlap": 275,
+      "n_disagree": 0
+    },
+    "血清尿酸__dup2": {
+      "feature": "UA",
+      "selected_column": "血清尿酸",
+      "n_selected": 286,
+      "n_duplicate": 276,
+      "n_overlap": 276,
+      "n_disagree": 0
+    },
+    "葡萄糖__dup2": {
+      "feature": "GLU",
+      "selected_column": "葡萄糖",
+      "n_selected": 232,
+      "n_duplicate": 232,
+      "n_overlap": 232,
+      "n_disagree": 0
+    }
+  },
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "reference_status": "Biomarker workbook SHA256 and stage counts matched; no historical estimates used in regressions.",
+  "patient_characteristics": {
+    "age": {
+      "nonsevere": {
+        "n": 207,
+        "median": 67.0,
+        "q1": 60.0,
+        "q3": 73.0,
+        "mean": 65.91304347826087,
+        "sd": 10.553707944219742
+      },
+      "severe": {
+        "n": 79,
+        "median": 66.0,
+        "q1": 59.0,
+        "q3": 70.0,
+        "mean": 64.11392405063292,
+        "sd": 9.375345931083881
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.14560828476077578,
+      "rank_biserial": -0.11129456368861979
+    },
+    "categorical": {
+      "sex": {
+        "levels": [
+          "女",
+          "男"
+        ],
+        "counts_nonsevere": [
+          119,
+          88
+        ],
+        "counts_severe": [
+          36,
+          43
+        ],
+        "missing_nonsevere": 0,
+        "missing_severe": 0,
+        "p": 0.07047943226734434,
+        "test": "Pearson chi-square"
+      },
+      "underlying_disease": {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "counts_nonsevere": [
+          28,
+          54,
+          43,
+          47,
+          11,
+          8,
+          16
+        ],
+        "counts_severe": [
+          3,
+          21,
+          17,
+          18,
+          4,
+          8,
+          8
+        ],
+        "missing_nonsevere": 0,
+        "missing_severe": 0,
+        "p": null,
+        "test": "not reported: sparse multiway table"
+      },
+      "drug_type": {
+        "levels": [
+          "1",
+          "2",
+          "3"
+        ],
+        "counts_nonsevere": [
+          133,
+          49,
+          25
+        ],
+        "counts_severe": [
+          57,
+          15,
+          7
+        ],
+        "missing_nonsevere": 0,
+        "missing_severe": 0,
+        "p": 0.4433924853752007,
+        "test": "Pearson chi-square"
+      }
+    }
+  },
+  "laboratory_descriptive": [
+    {
+      "lab": "WBC",
+      "nonsevere": {
+        "n": 207,
+        "median": 5.61,
+        "q1": 4.2,
+        "q3": 6.85,
+        "mean": 5.800917874396135,
+        "sd": 2.1190716569756205
+      },
+      "severe": {
+        "n": 79,
+        "median": 6.05,
+        "q1": 5.01,
+        "q3": 7.07,
+        "mean": 6.3212658227848095,
+        "sd": 2.029210006121877
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.038907931586051804,
+      "rank_biserial": 0.1580138200941723,
+      "p_holm": 0.8170665633070879,
+      "q_bh_exploratory": 0.23377966616813187
+    },
+    {
+      "lab": "NEUT#",
+      "nonsevere": {
+        "n": 205,
+        "median": 3.5,
+        "q1": 2.53,
+        "q3": 4.43,
+        "mean": 3.701365853658537,
+        "sd": 1.581217602258164
+      },
+      "severe": {
+        "n": 79,
+        "median": 3.71,
+        "q1": 3.0300000000000002,
+        "q3": 4.89,
+        "mean": 4.138481012658227,
+        "sd": 1.63758349844472
+      },
+      "missing_nonsevere": 2,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.04065733324663163,
+      "rank_biserial": 0.15683853041062057,
+      "p_holm": 0.8170665633070879,
+      "q_bh_exploratory": 0.23377966616813187
+    },
+    {
+      "lab": "LYM%",
+      "nonsevere": {
+        "n": 205,
+        "median": 26.8,
+        "q1": 20.2,
+        "q3": 31.9,
+        "mean": 26.920487804878046,
+        "sd": 8.937526621712584
+      },
+      "severe": {
+        "n": 79,
+        "median": 23.8,
+        "q1": 19.35,
+        "q3": 29.65,
+        "mean": 24.70506329113924,
+        "sd": 8.810889223353069
+      },
+      "missing_nonsevere": 2,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.050953285609423866,
+      "rank_biserial": -0.14955233096634768,
+      "p_holm": 0.9681124265790535,
+      "q_bh_exploratory": 0.23438511380334978
+    },
+    {
+      "lab": "MONO%",
+      "nonsevere": {
+        "n": 205,
+        "median": 7.4,
+        "q1": 6.0,
+        "q3": 9.2,
+        "mean": 7.749756097560975,
+        "sd": 2.8160538442908867
+      },
+      "severe": {
+        "n": 79,
+        "median": 7.7,
+        "q1": 6.0,
+        "q3": 9.45,
+        "mean": 8.020253164556959,
+        "sd": 2.8442194975899144
+      },
+      "missing_nonsevere": 2,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.40533555885309625,
+      "rank_biserial": 0.06378511886384697,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.7768931544684344
+    },
+    {
+      "lab": "ALB",
+      "nonsevere": {
+        "n": 207,
+        "median": 39.0,
+        "q1": 37.0,
+        "q3": 42.0,
+        "mean": 39.35217391304348,
+        "sd": 4.568431420029236
+      },
+      "severe": {
+        "n": 79,
+        "median": 38.0,
+        "q1": 35.5,
+        "q3": 42.0,
+        "mean": 38.50632911392405,
+        "sd": 4.623999317167678
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.199339120438641,
+      "rank_biserial": -0.09796367638965331,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.45425422179791575
+    },
+    {
+      "lab": "PA",
+      "nonsevere": {
+        "n": 192,
+        "median": 0.2155,
+        "q1": 0.175,
+        "q3": 0.24925,
+        "mean": 0.21553645833333332,
+        "sd": 0.06354664959147666
+      },
+      "severe": {
+        "n": 78,
+        "median": 0.206,
+        "q1": 0.1655,
+        "q3": 0.249,
+        "mean": 0.21011538461538462,
+        "sd": 0.06280788699941012
+      },
+      "missing_nonsevere": 15,
+      "missing_severe": 1,
+      "p_mann_whitney": 0.4931799956491095,
+      "rank_biserial": -0.05328525641025639,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.7941893581620133
+    },
+    {
+      "lab": "GLB",
+      "nonsevere": {
+        "n": 194,
+        "median": 30.0,
+        "q1": 26.0,
+        "q3": 33.0,
+        "mean": 29.927835051546392,
+        "sd": 5.269419888591945
+      },
+      "severe": {
+        "n": 77,
+        "median": 29.0,
+        "q1": 27.0,
+        "q3": 34.0,
+        "mean": 30.74025974025974,
+        "sd": 6.43060649796326
+      },
+      "missing_nonsevere": 13,
+      "missing_severe": 2,
+      "p_mann_whitney": 0.6401769919570153,
+      "rank_biserial": 0.036417191056366205,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9090222711531769
+    },
+    {
+      "lab": "HGB",
+      "nonsevere": {
+        "n": 207,
+        "median": 116.0,
+        "q1": 104.0,
+        "q3": 130.5,
+        "mean": 116.72367149758453,
+        "sd": 18.40341278102107
+      },
+      "severe": {
+        "n": 79,
+        "median": 113.0,
+        "q1": 99.0,
+        "q3": 131.5,
+        "mean": 114.16455696202532,
+        "sd": 21.34240414914176
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.21725201912074232,
+      "rank_biserial": -0.09441692655781819,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.45425422179791575
+    },
+    {
+      "lab": "RBC",
+      "nonsevere": {
+        "n": 207,
+        "median": 3.83,
+        "q1": 3.505,
+        "q3": 4.324999999999999,
+        "mean": 3.858985507246377,
+        "sd": 0.6446429242525977
+      },
+      "severe": {
+        "n": 79,
+        "median": 3.84,
+        "q1": 3.295,
+        "q3": 4.390000000000001,
+        "mean": 3.841772151898735,
+        "sd": 0.6694463067909773
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.750931441387407,
+      "rank_biserial": -0.02433804194948941,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9090222711531769
+    },
+    {
+      "lab": "MCV",
+      "nonsevere": {
+        "n": 207,
+        "median": 92.6,
+        "q1": 88.85,
+        "q3": 96.95,
+        "mean": 93.08067632850242,
+        "sd": 6.762188817136926
+      },
+      "severe": {
+        "n": 79,
+        "median": 92.1,
+        "q1": 87.4,
+        "q3": 95.75,
+        "mean": 91.41265822784808,
+        "sd": 7.333875861434049
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.17282117035305677,
+      "rank_biserial": -0.10432336574328871,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.45425422179791575
+    },
+    {
+      "lab": "RDW-CV",
+      "nonsevere": {
+        "n": 207,
+        "median": 13.600000000000001,
+        "q1": 12.9,
+        "q3": 14.599999999999998,
+        "mean": 13.930434782608698,
+        "sd": 1.4017296196311493
+      },
+      "severe": {
+        "n": 79,
+        "median": 14.199999999999998,
+        "q1": 13.299999999999999,
+        "q3": 15.099999999999998,
+        "mean": 14.492405063291137,
+        "sd": 1.6633895077019725
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.0029810934205225874,
+      "rank_biserial": 0.22711429095578795,
+      "p_holm": 0.06856514867201952,
+      "q_bh_exploratory": 0.06856514867201952
+    },
+    {
+      "lab": "PT",
+      "nonsevere": {
+        "n": 202,
+        "median": 11.4,
+        "q1": 11.0,
+        "q3": 11.9,
+        "mean": 11.433168316831681,
+        "sd": 0.8109566007773884
+      },
+      "severe": {
+        "n": 79,
+        "median": 11.4,
+        "q1": 10.95,
+        "q3": 11.95,
+        "mean": 11.564556962025316,
+        "sd": 0.9486884299380618
+      },
+      "missing_nonsevere": 5,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.5179495814100087,
+      "rank_biserial": 0.04963027948364451,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.7941893581620133
+    },
+    {
+      "lab": "APTT",
+      "nonsevere": {
+        "n": 202,
+        "median": 25.65,
+        "q1": 24.525,
+        "q3": 27.575000000000003,
+        "mean": 26.09410891089109,
+        "sd": 2.6476339663783213
+      },
+      "severe": {
+        "n": 79,
+        "median": 26.2,
+        "q1": 24.65,
+        "q3": 28.5,
+        "mean": 26.873417721518994,
+        "sd": 3.2149374464847877
+      },
+      "missing_nonsevere": 5,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.1243295419601464,
+      "rank_biserial": 0.11799724276225088,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.4085113521547667
+    },
+    {
+      "lab": "FIB",
+      "nonsevere": {
+        "n": 207,
+        "median": 4.2,
+        "q1": 3.49,
+        "q3": 4.985000000000001,
+        "mean": 4.397632850241545,
+        "sd": 1.838141922873302
+      },
+      "severe": {
+        "n": 79,
+        "median": 4.18,
+        "q1": 3.795,
+        "q3": 4.5,
+        "mean": 4.284430379746836,
+        "sd": 1.058057905006758
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.8963096739493648,
+      "rank_biserial": 0.010028740903809785,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9312998812407736
+    },
+    {
+      "lab": "PLT",
+      "nonsevere": {
+        "n": 207,
+        "median": 215.0,
+        "q1": 176.5,
+        "q3": 273.5,
+        "mean": 230.3574879227053,
+        "sd": 76.79747498800089
+      },
+      "severe": {
+        "n": 79,
+        "median": 247.0,
+        "q1": 187.0,
+        "q3": 299.0,
+        "mean": 243.9493670886076,
+        "sd": 78.10789689453041
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.07790791087758166,
+      "rank_biserial": 0.13489879532807425,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.29864699169739634
+    },
+    {
+      "lab": "ALT",
+      "nonsevere": {
+        "n": 207,
+        "median": 14.0,
+        "q1": 10.000000000000002,
+        "q3": 18.999999999999996,
+        "mean": 16.6231884057971,
+        "sd": 10.201515377546196
+      },
+      "severe": {
+        "n": 79,
+        "median": 16.0,
+        "q1": 11.0,
+        "q3": 23.000000000000004,
+        "mean": 19.240506329113924,
+        "sd": 14.257894969844362
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.19863147470929265,
+      "rank_biserial": 0.0982694306855012,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.45425422179791575
+    },
+    {
+      "lab": "AST",
+      "nonsevere": {
+        "n": 207,
+        "median": 20.0,
+        "q1": 16.999999999999996,
+        "q3": 23.999999999999996,
+        "mean": 22.333333333333332,
+        "sd": 10.749125049062755
+      },
+      "severe": {
+        "n": 79,
+        "median": 21.000000000000004,
+        "q1": 16.0,
+        "q3": 24.5,
+        "mean": 23.569620253164558,
+        "sd": 16.04295799209095
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.7198106678869018,
+      "rank_biserial": 0.027456735767137586,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9090222711531769
+    },
+    {
+      "lab": "GGT",
+      "nonsevere": {
+        "n": 196,
+        "median": 23.000000000000004,
+        "q1": 16.0,
+        "q3": 36.99999999999999,
+        "mean": 31.918367346938776,
+        "sd": 28.073045186419
+      },
+      "severe": {
+        "n": 78,
+        "median": 21.5,
+        "q1": 14.999999999999998,
+        "q3": 37.99999999999999,
+        "mean": 52.782051282051285,
+        "sd": 184.4630429628499
+      },
+      "missing_nonsevere": 11,
+      "missing_severe": 1,
+      "p_mann_whitney": 0.9312998812407736,
+      "rank_biserial": 0.00673731030873892,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9312998812407736
+    },
+    {
+      "lab": "TBIL",
+      "nonsevere": {
+        "n": 196,
+        "median": 9.299999999999999,
+        "q1": 7.475,
+        "q3": 11.1,
+        "mean": 9.832142857142857,
+        "sd": 4.106547305125166
+      },
+      "severe": {
+        "n": 77,
+        "median": 9.000000000000002,
+        "q1": 7.300000000000001,
+        "q3": 11.9,
+        "mean": 10.22857142857143,
+        "sd": 5.0572474607931985
+      },
+      "missing_nonsevere": 11,
+      "missing_severe": 2,
+      "p_mann_whitney": 0.9165431036230515,
+      "rank_biserial": 0.008216273522396067,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9312998812407736
+    },
+    {
+      "lab": "CREA",
+      "nonsevere": {
+        "n": 207,
+        "median": 64.99999999999997,
+        "q1": 54.000000000000014,
+        "q3": 76.5,
+        "mean": 66.65700483091787,
+        "sd": 19.133999544220465
+      },
+      "severe": {
+        "n": 79,
+        "median": 70.0,
+        "q1": 58.999999999999986,
+        "q3": 80.50000000000003,
+        "mean": 73.44303797468355,
+        "sd": 25.869369490420002
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.028143309742625394,
+      "rank_biserial": 0.16792025927964294,
+      "p_holm": 0.6191528143377587,
+      "q_bh_exploratory": 0.23377966616813187
+    },
+    {
+      "lab": "UREA",
+      "nonsevere": {
+        "n": 207,
+        "median": 5.499999999999999,
+        "q1": 4.35,
+        "q3": 6.549999999999999,
+        "mean": 5.54927536231884,
+        "sd": 1.7266013972462095
+      },
+      "severe": {
+        "n": 79,
+        "median": 5.200000000000001,
+        "q1": 4.199999999999999,
+        "q3": 7.200000000000001,
+        "mean": 5.926582278481012,
+        "sd": 2.442713332717486
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.8153553345111731,
+      "rank_biserial": 0.01791720173668443,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9312998812407736
+    },
+    {
+      "lab": "UA",
+      "nonsevere": {
+        "n": 207,
+        "median": 273.0,
+        "q1": 225.0,
+        "q3": 349.5,
+        "mean": 284.08260869565214,
+        "sd": 86.40643397338316
+      },
+      "severe": {
+        "n": 79,
+        "median": 275.0,
+        "q1": 209.5,
+        "q3": 319.0,
+        "mean": 271.63291139240505,
+        "sd": 80.9132452811525
+      },
+      "missing_nonsevere": 0,
+      "missing_severe": 0,
+      "p_mann_whitney": 0.5177512176481891,
+      "rank_biserial": -0.04953219592735281,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.7941893581620133
+    },
+    {
+      "lab": "GLU",
+      "nonsevere": {
+        "n": 165,
+        "median": 5.4,
+        "q1": 4.8,
+        "q3": 6.1000000000000005,
+        "mean": 5.7,
+        "sd": 1.463915564671612
+      },
+      "severe": {
+        "n": 67,
+        "median": 5.4,
+        "q1": 4.8,
+        "q3": 6.350000000000001,
+        "mean": 5.816417910447761,
+        "sd": 1.584928735127208
+      },
+      "missing_nonsevere": 42,
+      "missing_severe": 12,
+      "p_mann_whitney": 0.705479569833228,
+      "rank_biserial": 0.031750339213025836,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9090222711531769
+    }
+  ],
+  "adjusted_single_lab": [
+    {
+      "labs": [
+        "WBC"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.19769011364926858,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        5.94465034965035
+      ],
+      "scale_sd": [
+        2.1003642000494884
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.68075846515413,
+      "effect": {
+        "beta": 0.19401668505804226,
+        "se": 0.15039930147014732,
+        "OR": 1.214116540392181,
+        "OR_ci95": [
+          0.9041495244422953,
+          1.630348668892052
+        ],
+        "p_wald": 0.19704699638918455
+      },
+      "statistic": 1.659357363746551,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.32477661528094126
+    },
+    {
+      "labs": [
+        "NEUT#"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.04031701720805337,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.5211638348974954
+      ],
+      "scale_sd": [
+        0.3230117725548464
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.15420647966556,
+      "log_likelihood_full": -158.05195982219618,
+      "effect": {
+        "beta": 0.32421094101035897,
+        "se": 0.1597348619680666,
+        "OR": 1.3829389949027897,
+        "OR_ci95": [
+          1.0111986046127377,
+          1.8913398959398118
+        ],
+        "p_wald": 0.04238889479769005
+      },
+      "statistic": 4.204493314938759,
+      "df": 1,
+      "p_holm": 0.8466573613691207,
+      "q_bh_exploratory": 0.2418406046450595
+    },
+    {
+      "labs": [
+        "LYM%"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.08581645469630678,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        26.304225352112674
+      ],
+      "scale_sd": [
+        8.92664845106688
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.15420647966556,
+      "log_likelihood_full": -158.67863132104043,
+      "effect": {
+        "beta": -0.2594561982217719,
+        "se": 0.1533161240882614,
+        "OR": 0.7714709990555322,
+        "OR_ci95": [
+          0.571237465250012,
+          1.041891575026956
+        ],
+        "p_wald": 0.09058963130644772
+      },
+      "statistic": 2.951150317250267,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "MONO%"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.8368755638458167,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        7.825000000000001
+      ],
+      "scale_sd": [
+        2.8165209910380122
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.15420647966556,
+      "log_likelihood_full": -160.1330107980585,
+      "effect": {
+        "beta": 0.02786351175069912,
+        "se": 0.13513868072915036,
+        "OR": 1.0282553300734474,
+        "OR_ci95": [
+          0.7889885775242099,
+          1.3400815346937147
+        ],
+        "p_wald": 0.8366467346266072
+      },
+      "statistic": 0.04239136321410797,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.8749153622024448
+    },
+    {
+      "labs": [
+        "ALB"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.16090324421283791,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        39.118531468531465
+      ],
+      "scale_sd": [
+        4.5833354968823485
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.5275787932572,
+      "effect": {
+        "beta": -0.19590496158526008,
+        "se": 0.14197363720235598,
+        "OR": 0.8220903611303154,
+        "OR_ci95": [
+          0.6224025698089699,
+          1.0858447484733258
+        ],
+        "p_wald": 0.16762711135300024
+      },
+      "statistic": 1.9657167075404232,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.30839788474127267
+    },
+    {
+      "labs": [
+        "PA"
+      ],
+      "n": 270,
+      "n_nonsevere": 192,
+      "n_severe": 78,
+      "excluded": 16,
+      "status": "PASS",
+      "p_lrt": 0.4298903332980475,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        0.2139703703703704
+      ],
+      "scale_sd": [
+        0.06314808471811738
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.090909090909091,
+      "log_likelihood_reduced": -153.83995919982624,
+      "log_likelihood_full": -153.52839933670185,
+      "effect": {
+        "beta": -0.11123915829205323,
+        "se": 0.1414742112505511,
+        "OR": 0.8947247424980712,
+        "OR_ci95": [
+          0.6780572757622413,
+          1.1806264654240566
+        ],
+        "p_wald": 0.43170009069015325
+      },
+      "statistic": 0.623119726248774,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.5816163332855937
+    },
+    {
+      "labs": [
+        "GLB"
+      ],
+      "n": 271,
+      "n_nonsevere": 194,
+      "n_severe": 77,
+      "excluded": 15,
+      "status": "PASS",
+      "p_lrt": 0.10631082214783796,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        30.15867158671587
+      ],
+      "scale_sd": [
+        5.613037381064036
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.0,
+      "log_likelihood_reduced": -153.30117701344153,
+      "log_likelihood_full": -151.99706546261925,
+      "effect": {
+        "beta": 0.22843549892466009,
+        "se": 0.14183730112077605,
+        "OR": 1.2566324683722847,
+        "OR_ci95": [
+          0.9516475789216661,
+          1.6593591950885476
+        ],
+        "p_wald": 0.10727871020635649
+      },
+      "statistic": 2.608223101644569,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "HGB"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.12358763662409022,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        116.01678321678322
+      ],
+      "scale_sd": [
+        19.22197891915371
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.324809496184,
+      "effect": {
+        "beta": -0.2227273232933422,
+        "se": 0.14565400555558608,
+        "OR": 0.8003330517246158,
+        "OR_ci95": [
+          0.6015750810169737,
+          1.0647598510895828
+        ],
+        "p_wald": 0.12622641051963032
+      },
+      "statistic": 2.3712553016868014,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "RBC"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.5589892569854067,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.854230769230769
+      ],
+      "scale_sd": [
+        0.6493126564040941
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -160.33970850639892,
+      "effect": {
+        "beta": -0.08433343837070807,
+        "se": 0.14445800599878916,
+        "OR": 0.9191247335411447,
+        "OR_ci95": [
+          0.6924869212318443,
+          1.2199367957799232
+        ],
+        "p_wald": 0.5593602140355484
+      },
+      "statistic": 0.3414572812569645,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.7142640505924641
+    },
+    {
+      "labs": [
+        "MCV"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.04205923559044513,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        92.61993006993006
+      ],
+      "scale_sd": [
+        6.939845527039182
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -158.4440277110768,
+      "effect": {
+        "beta": -0.2953608051549033,
+        "se": 0.14706802406263073,
+        "OR": 0.7442630050870304,
+        "OR_ci95": [
+          0.5578814270011366,
+          0.9929124611994808
+        ],
+        "p_wald": 0.044608466761547776
+      },
+      "statistic": 4.132818871901179,
+      "df": 1,
+      "p_holm": 0.8466573613691207,
+      "q_bh_exploratory": 0.2418406046450595
+    },
+    {
+      "labs": [
+        "RDW-CV"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.004830092373868293,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.7091396305369213
+      ],
+      "scale_sd": [
+        0.09458254157929237
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -156.5394465287087,
+      "effect": {
+        "beta": 0.37805009640082066,
+        "se": 0.1356213405260344,
+        "OR": 1.4594360535380009,
+        "OR_ci95": [
+          1.118778151267816,
+          1.9038212285008242
+        ],
+        "p_wald": 0.005310967384623674
+      },
+      "statistic": 7.941981236637389,
+      "df": 1,
+      "p_holm": 0.11109212459897075,
+      "q_bh_exploratory": 0.11109212459897075
+    },
+    {
+      "labs": [
+        "PT"
+      ],
+      "n": 281,
+      "n_nonsevere": 202,
+      "n_severe": 79,
+      "excluded": 5,
+      "status": "PASS",
+      "p_lrt": 0.12759186540771256,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        11.470106761565836
+      ],
+      "scale_sd": [
+        0.8507248255549448
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -158.94849107019093,
+      "log_likelihood_full": -157.7877101923635,
+      "effect": {
+        "beta": 0.21130692365442438,
+        "se": 0.13885705441748666,
+        "OR": 1.2352914370459418,
+        "OR_ci95": [
+          0.9409663479891202,
+          1.6216785411083283
+        ],
+        "p_wald": 0.12806956591236776
+      },
+      "statistic": 2.321561755654841,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "APTT"
+      ],
+      "n": 281,
+      "n_nonsevere": 202,
+      "n_severe": 79,
+      "excluded": 5,
+      "status": "PASS",
+      "p_lrt": 0.11336935671557671,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        26.31320284697509
+      ],
+      "scale_sd": [
+        2.829488288833636
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -158.94849107019093,
+      "log_likelihood_full": -157.69518457784403,
+      "effect": {
+        "beta": 0.22326181885345883,
+        "se": 0.14070703723736214,
+        "OR": 1.2501478431664128,
+        "OR_ci95": [
+          0.9488363817082248,
+          1.6471434484414924
+        ],
+        "p_wald": 0.11257744540243751
+      },
+      "statistic": 2.5066129846937883,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "FIB"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.9328738860113054,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.6504279594283602
+      ],
+      "scale_sd": [
+        0.23028513549400229
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -160.50688983443925,
+      "effect": {
+        "beta": -0.011953651851886191,
+        "se": 0.14206773244089607,
+        "OR": 0.9881175092173052,
+        "OR_ci95": [
+          0.7479633565319368,
+          1.3053797401906837
+        ],
+        "p_wald": 0.9329447143184291
+      },
+      "statistic": 0.007094625176307545,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.9328738860113054
+    },
+    {
+      "labs": [
+        "PLT"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.11043659430706046,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        234.1118881118881
+      ],
+      "scale_sd": [
+        77.12913564254758
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.23645590626734,
+      "effect": {
+        "beta": 0.22865541506142067,
+        "se": 0.14355243709436294,
+        "OR": 1.2569088525196102,
+        "OR_ci95": [
+          0.948662490136684,
+          1.6653128799416757
+        ],
+        "p_wald": 0.11119710341174488
+      },
+      "statistic": 2.5479624815201305,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "ALT"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.1221991143154665,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.7680083125639
+      ],
+      "scale_sd": [
+        0.5105986578522422
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.3159841194798,
+      "effect": {
+        "beta": 0.21776882575421805,
+        "se": 0.14114372238851666,
+        "OR": 1.2432996155436795,
+        "OR_ci95": [
+          0.9428314157026537,
+          1.6395231515053454
+        ],
+        "p_wald": 0.12285817603450612
+      },
+      "statistic": 2.3889060550952195,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.26678299130703537
+    },
+    {
+      "labs": [
+        "AST"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.2905533980137851,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.0819373921255355
+      ],
+      "scale_sd": [
+        0.3738770200107338
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.95190947232038,
+      "effect": {
+        "beta": 0.1536200010273681,
+        "se": 0.1446195588250703,
+        "OR": 1.166047705649399,
+        "OR_ci95": [
+          0.8782454876565088,
+          1.5481630944422318
+        ],
+        "p_wald": 0.2881288764463158
+      },
+      "statistic": 1.117055349414045,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.4176705096448161
+    },
+    {
+      "labs": [
+        "GGT"
+      ],
+      "n": 274,
+      "n_nonsevere": 196,
+      "n_severe": 78,
+      "excluded": 12,
+      "status": "PASS",
+      "p_lrt": 0.8078188194699449,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.2818566262818285
+      ],
+      "scale_sd": [
+        0.6739751931087509
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.090909090909091,
+      "log_likelihood_reduced": -155.17486853749074,
+      "log_likelihood_full": -155.14528548076026,
+      "effect": {
+        "beta": 0.033535017591354396,
+        "se": 0.13758241602737864,
+        "OR": 1.0341036549114664,
+        "OR_ci95": [
+          0.7896846718745699,
+          1.3541738964778933
+        ],
+        "p_wald": 0.8074283665746496
+      },
+      "statistic": 0.05916611346094669,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.8749153622024448
+    },
+    {
+      "labs": [
+        "TBIL"
+      ],
+      "n": 273,
+      "n_nonsevere": 196,
+      "n_severe": 77,
+      "excluded": 13,
+      "status": "PASS",
+      "p_lrt": 0.7258307358348235,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.331003733678644
+      ],
+      "scale_sd": [
+        0.34037561412806805
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.0,
+      "log_likelihood_reduced": -154.42341549286772,
+      "log_likelihood_full": -154.3619283386555,
+      "effect": {
+        "beta": 0.04971583750155157,
+        "se": 0.14163740844392061,
+        "OR": 1.0509724069949016,
+        "OR_ci95": [
+          0.7962131266625362,
+          1.3872454036201818
+        ],
+        "p_wald": 0.7255824841769489
+      },
+      "statistic": 0.12297430842443191,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.8749153622024448
+    },
+    {
+      "labs": [
+        "CREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.013060774966743505,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        4.2011138421512335
+      ],
+      "scale_sd": [
+        0.28042996429706857
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -157.4300075347794,
+      "effect": {
+        "beta": 0.37518473416415365,
+        "se": 0.15449661000572412,
+        "OR": 1.4552602260695966,
+        "OR_ci95": [
+          1.0750605040353751,
+          1.9699191976923813
+        ],
+        "p_wald": 0.015164208257793374
+      },
+      "statistic": 6.160859224495994,
+      "df": 1,
+      "p_holm": 0.2873370492683571,
+      "q_bh_exploratory": 0.15019891211755032
+    },
+    {
+      "labs": [
+        "UREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.1852760789227989,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.855424500887247
+      ],
+      "scale_sd": [
+        0.2789886872887532
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.6330436835541,
+      "effect": {
+        "beta": 0.19177575514735282,
+        "se": 0.14510526193827816,
+        "OR": 1.2113988365509725,
+        "OR_ci95": [
+          0.9115349591058483,
+          1.6099076909091359
+        ],
+        "p_wald": 0.1862907277140199
+      },
+      "statistic": 1.7547869269466219,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.32477661528094126
+    },
+    {
+      "labs": [
+        "UA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.26551168989761054,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        280.6437062937063
+      ],
+      "scale_sd": [
+        84.81851261821845
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 7.181818181818182,
+      "log_likelihood_reduced": -160.5104371470274,
+      "log_likelihood_full": -159.89054256235198,
+      "effect": {
+        "beta": -0.15856004742092597,
+        "se": 0.14352715291767723,
+        "OR": 0.853371719481559,
+        "OR_ci95": [
+          0.6441213764145443,
+          1.1305994774845496
+        ],
+        "p_wald": 0.2692726869418618
+      },
+      "statistic": 1.2397891693508427,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.4071179245096695
+    },
+    {
+      "labs": [
+        "GLU"
+      ],
+      "n": 232,
+      "n_nonsevere": 165,
+      "n_severe": 67,
+      "excluded": 54,
+      "status": "PASS",
+      "p_lrt": 0.8007104116569106,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=3",
+        "underlying_disease=4",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.8865437684679394
+      ],
+      "scale_sd": [
+        0.19524809892623177
+      ],
+      "n_parameters_full": 12,
+      "events_per_parameter": 6.090909090909091,
+      "log_likelihood_reduced": -132.94059022490885,
+      "log_likelihood_full": -132.90873032689652,
+      "effect": {
+        "beta": 0.0387583600522677,
+        "se": 0.15329168847858907,
+        "OR": 1.0395192639184188,
+        "OR_ci95": [
+          0.7697512806206197,
+          1.4038304674027258
+        ],
+        "p_wald": 0.8003914047930566
+      },
+      "statistic": 0.06371979602465672,
+      "df": 1,
+      "p_holm": 1.0,
+      "q_bh_exploratory": 0.8749153622024448
+    }
+  ],
+  "sensitivity_subgroup_counts": {
+    "stage_II_III": {
+      "n": 278,
+      "nonsevere": 199,
+      "severe": 79
+    },
+    "malignancy_only": {
+      "n": 255,
+      "nonsevere": 179,
+      "severe": 76
+    },
+    "drug_bisphosphonate_only": {
+      "n": 190,
+      "nonsevere": 133,
+      "severe": 57
+    },
+    "drug_denosumab_only": {
+      "n": 64,
+      "nonsevere": 49,
+      "severe": 15
+    },
+    "drug_both_only": {
+      "n": 32,
+      "nonsevere": 25,
+      "severe": 7
+    }
+  },
+  "interaction_primary": [
+    {
+      "labs": [
+        "ALT",
+        "GGT"
+      ],
+      "n": 274,
+      "n_nonsevere": 196,
+      "n_severe": 78,
+      "excluded": 12,
+      "status": "PASS",
+      "p_lrt": 0.015252445578850056,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.76058256281173,
+        3.281856626281829
+      ],
+      "scale_sd": [
+        0.5175162360103049,
+        0.6739751931087504
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.0,
+      "log_likelihood_reduced": -153.74964263676605,
+      "log_likelihood_full": -150.80610696547012,
+      "effect": {
+        "beta": 0.2962289281260965,
+        "se": 0.14826441227101983,
+        "OR": 1.344777979098892,
+        "OR_ci95": [
+          1.005651932125839,
+          1.7982641461708124
+        ],
+        "p_wald": 0.04571912264202541
+      },
+      "statistic": 5.887071342591867,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "ALT": {
+          "beta": 0.2243320726626188,
+          "se": 0.16620513177563226,
+          "OR": 1.2514865348997553,
+          "OR_ci95": [
+            0.9035498468253549,
+            1.7334058021683527
+          ],
+          "p_wald": 0.1771025667518944
+        },
+        "GGT": {
+          "beta": -0.20994332831135432,
+          "se": 0.1818476449118092,
+          "OR": 0.8106301844498891,
+          "OR_ci95": [
+            0.567588744992016,
+            1.1577419421001816
+          ],
+          "p_wald": 0.24829473776431166
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.2673526022821689,
+        "severe": 0.6508896500922433,
+        "difference": 0.3835370478100744
+      },
+      "p_holm": 0.08184199416796721,
+      "q_bh_exploratory": 0.02514095938971912
+    },
+    {
+      "labs": [
+        "GGT",
+        "UREA"
+      ],
+      "n": 274,
+      "n_nonsevere": 196,
+      "n_severe": 78,
+      "excluded": 12,
+      "status": "PASS",
+      "p_lrt": 0.0024948805164342206,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.281856626281829,
+        1.8477397430647404
+      ],
+      "scale_sd": [
+        0.6739751931087504,
+        0.2812429868973163
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.0,
+      "log_likelihood_reduced": -153.5206901692445,
+      "log_likelihood_full": -148.94851810029087,
+      "effect": {
+        "beta": 0.47138440036951273,
+        "se": 0.16703085503224868,
+        "OR": 1.6022107597233977,
+        "OR_ci95": [
+          1.154895588360273,
+          2.222780435258377
+        ],
+        "p_wald": 0.004770439784683598
+      },
+      "statistic": 9.14434413790724,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "GGT": {
+          "beta": -0.029448359344081788,
+          "se": 0.15309978228919957,
+          "OR": 0.9709810184432077,
+          "OR_ci95": [
+            0.719270037058314,
+            1.3107791088210894
+          ],
+          "p_wald": 0.8474700186300771
+        },
+        "UREA": {
+          "beta": 0.2556947118279505,
+          "se": 0.15866944914400707,
+          "OR": 1.2913584313007638,
+          "OR_ci95": [
+            0.9462091042325782,
+            1.7624081089814496
+          ],
+          "p_wald": 0.10707230454088504
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09417747900553511,
+        "severe": 0.30573123393574575,
+        "difference": 0.39990871294128083
+      },
+      "p_holm": 0.019959044131473765,
+      "q_bh_exploratory": 0.014058037027372494
+    },
+    {
+      "labs": [
+        "ALT",
+        "UREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.0035145092568431235,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.768008312563899,
+        1.8554245008872476
+      ],
+      "scale_sd": [
+        0.5105986578522422,
+        0.27898868728875326
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -158.82963311722693,
+      "log_likelihood_full": -154.5701159398585,
+      "effect": {
+        "beta": 0.39751615129714385,
+        "se": 0.1476115151429425,
+        "OR": 1.4881238289028633,
+        "OR_ci95": [
+          1.114273806282519,
+          1.9874042786096315
+        ],
+        "p_wald": 0.007081465607127131
+      },
+      "statistic": 8.519034354736846,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "ALT": {
+          "beta": 0.15497351838991924,
+          "se": 0.15380822888316414,
+          "OR": 1.1676270400517128,
+          "OR_ci95": [
+            0.8637386272110262,
+            1.5784322498834287
+          ],
+          "p_wald": 0.3136579356137372
+        },
+        "UREA": {
+          "beta": 0.08712002401348806,
+          "se": 0.15752809267872153,
+          "OR": 1.0910276213739927,
+          "OR_ci95": [
+            0.8012122672674231,
+            1.4856752938403133
+          ],
+          "p_wald": 0.5802330313131776
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.07033417072768851,
+        "severe": 0.4735357877946937,
+        "difference": 0.4032016170670052
+      },
+      "p_holm": 0.024601564797901865,
+      "q_bh_exploratory": 0.014058037027372494
+    },
+    {
+      "labs": [
+        "AST",
+        "UREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.05463310381953525,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.0819373921255377,
+        1.8554245008872476
+      ],
+      "scale_sd": [
+        0.37387702001073364,
+        0.27898868728875326
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -159.26660058468252,
+      "log_likelihood_full": -157.41997617759503,
+      "effect": {
+        "beta": 0.2794803869563776,
+        "se": 0.15186530943216717,
+        "OR": 1.32244247541862,
+        "OR_ci95": [
+          0.9819939318439995,
+          1.7809214946036465
+        ],
+        "p_wald": 0.06572163725314
+      },
+      "statistic": 3.6932488141749786,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "AST": {
+          "beta": 0.1083045763926457,
+          "se": 0.1560717892879091,
+          "OR": 1.1143871097085496,
+          "OR_ci95": [
+            0.8207058554955224,
+            1.5131592177257835
+          ],
+          "p_wald": 0.48771935928635246
+        },
+        "UREA": {
+          "beta": 0.12599764658851886,
+          "se": 0.15177128294091088,
+          "OR": 1.1342794988534883,
+          "OR_ci95": [
+            0.8424267182342086,
+            1.5272426119343803
+          ],
+          "p_wald": 0.40643641442753287
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.01503920807786992,
+        "severe": 0.32209068792205714,
+        "difference": 0.30705147984418724
+      },
+      "p_holm": 0.1092662076390705,
+      "q_bh_exploratory": 0.05895785098735654
+    },
+    {
+      "labs": [
+        "NEUT#",
+        "AST"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.013640332361327868,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.5211638348974956,
+        3.0803030027173395
+      ],
+      "scale_sd": [
+        0.32301177255484653,
+        0.3729912900124423
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -157.57279430963504,
+      "log_likelihood_full": -154.53074098591458,
+      "effect": {
+        "beta": 0.42383502922239147,
+        "se": 0.18115587212216552,
+        "OR": 1.5278095290669247,
+        "OR_ci95": [
+          1.0711962817429102,
+          2.179060921785306
+        ],
+        "p_wald": 0.01930361806295557
+      },
+      "statistic": 6.084106647440933,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "NEUT#": {
+          "beta": 0.3563220606338893,
+          "se": 0.16662241876105285,
+          "OR": 1.4280673985016388,
+          "OR_ci95": [
+            1.0301950166214062,
+            1.9796023682501498
+          ],
+          "p_wald": 0.032476175317678574
+        },
+        "AST": {
+          "beta": 0.08277598564115488,
+          "se": 0.16129396045289565,
+          "OR": 1.0862984348422577,
+          "OR_ci95": [
+            0.7918729095607662,
+            1.4901940390854924
+          ],
+          "p_wald": 0.607811750601385
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09382242304942015,
+        "severe": 0.2897811868247306,
+        "difference": 0.38360360987415076
+      },
+      "p_holm": 0.08184199416796721,
+      "q_bh_exploratory": 0.02514095938971912
+    },
+    {
+      "labs": [
+        "NEUT#",
+        "ALT"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.05895785098735654,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.5211638348974956,
+        2.764515561533988
+      ],
+      "scale_sd": [
+        0.32301177255484653,
+        0.5064860900559394
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -157.0607054161569,
+      "log_likelihood_full": -155.27747511298276,
+      "effect": {
+        "beta": 0.2699990144293339,
+        "se": 0.14712712065256975,
+        "OR": 1.3099631596713472,
+        "OR_ci95": [
+          0.9818027629455973,
+          1.7478087702134786
+        ],
+        "p_wald": 0.06648479724497541
+      },
+      "statistic": 3.5664606063483006,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "NEUT#": {
+          "beta": 0.2605176857569121,
+          "se": 0.1665351963479661,
+          "OR": 1.2976016627170293,
+          "OR_ci95": [
+            0.936238243495782,
+            1.7984418888925515
+          ],
+          "p_wald": 0.11773771958882494
+        },
+        "ALT": {
+          "beta": 0.16440301106023114,
+          "se": 0.14833210553475426,
+          "OR": 1.1786892441874381,
+          "OR_ci95": [
+            0.8813305070250722,
+            1.576376085122435
+          ],
+          "p_wald": 0.2677132452601141
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.03451422311711811,
+        "severe": 0.3518903101013335,
+        "difference": 0.3864045332184516
+      },
+      "p_holm": 0.1092662076390705,
+      "q_bh_exploratory": 0.05895785098735654
+    },
+    {
+      "labs": [
+        "WBC",
+        "ALT"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.022731087881811645,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        5.944650349650347,
+        2.768008312563899
+      ],
+      "scale_sd": [
+        2.100364200049488,
+        0.5105986578522422
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -158.66511714400474,
+      "log_likelihood_full": -156.07064757348698,
+      "effect": {
+        "beta": 0.31575876776442846,
+        "se": 0.14477404920677112,
+        "OR": 1.3712994140995254,
+        "OR_ci95": [
+          1.0325245733485287,
+          1.8212274377269972
+        ],
+        "p_wald": 0.029180061883323446
+      },
+      "statistic": 5.188939141035519,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "WBC": {
+          "beta": 0.15255981292950807,
+          "se": 0.15885805695203298,
+          "OR": 1.1648121308369197,
+          "OR_ci95": [
+            0.8531701684129352,
+            1.5902891947906912
+          ],
+          "p_wald": 0.3368775798201675
+        },
+        "ALT": {
+          "beta": 0.19721358060567945,
+          "se": 0.14671713230420128,
+          "OR": 1.2180041549923795,
+          "OR_ci95": [
+            0.9136143668885099,
+            1.6238077851502732
+          ],
+          "p_wald": 0.17889162916024226
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.011558544681017857,
+        "severe": 0.31730359382962925,
+        "difference": 0.3288621385106471
+      },
+      "p_holm": 0.08184199416796721,
+      "q_bh_exploratory": 0.03030811717574886
+    },
+    {
+      "labs": [
+        "WBC",
+        "AST"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.01571309961857445,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        5.944650349650347,
+        3.0819373921255377
+      ],
+      "scale_sd": [
+        2.100364200049488,
+        0.37387702001073364
+      ],
+      "n_parameters_full": 14,
+      "events_per_parameter": 6.076923076923077,
+      "log_likelihood_reduced": -159.16408722224645,
+      "log_likelihood_full": -156.2467378257192,
+      "effect": {
+        "beta": 0.4011961753772231,
+        "se": 0.17563413344373993,
+        "OR": 1.4936102493152932,
+        "OR_ci95": [
+          1.0586130408994643,
+          2.107353197693657
+        ],
+        "p_wald": 0.022355536317812612
+      },
+      "statistic": 5.834698793054486,
+      "df": 1,
+      "main_effects_at_other_mean": {
+        "WBC": {
+          "beta": 0.2505972845495194,
+          "se": 0.15745228166970468,
+          "OR": 1.2847925743132107,
+          "OR_ci95": [
+            0.9436466288081298,
+            1.7492691740924982
+          ],
+          "p_wald": 0.11147998925531999
+        },
+        "AST": {
+          "beta": 0.14408971264103423,
+          "se": 0.15766973171896143,
+          "OR": 1.1549877208759771,
+          "OR_ci95": [
+            0.8479468831217292,
+            1.573207782146867
+          ],
+          "p_wald": 0.3607849093083534
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09995232087417974,
+        "severe": 0.23203434180078397,
+        "difference": 0.3319866626749637
+      },
+      "p_holm": 0.08184199416796721,
+      "q_bh_exploratory": 0.02514095938971912
+    }
+  ],
+  "interaction_quadratic_main_effects": [
+    {
+      "labs": [
+        "ALT",
+        "GGT"
+      ],
+      "n": 274,
+      "n_nonsevere": 196,
+      "n_severe": 78,
+      "excluded": 12,
+      "status": "PASS",
+      "p_lrt": 0.02839544996151622,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.76058256281173,
+        3.281856626281829
+      ],
+      "scale_sd": [
+        0.5175162360103049,
+        0.6739751931087504
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.2,
+      "log_likelihood_reduced": -152.73095191995327,
+      "log_likelihood_full": -150.32900377525812,
+      "effect": {
+        "beta": 0.46081424781900987,
+        "se": 0.2400322788121538,
+        "OR": 1.5853643390446073,
+        "OR_ci95": [
+          0.9904059456583661,
+          2.537727179983346
+        ],
+        "p_wald": 0.05488302003110212
+      },
+      "statistic": 4.803896289390309,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "ALT": {
+          "linear": 0.23291520488510434,
+          "quadratic": -0.08113048387928708
+        },
+        "GGT": {
+          "linear": -0.1639491009175069,
+          "quadratic": -0.1207479952628474
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.2673526022821689,
+        "severe": 0.6508896500922433,
+        "difference": 0.3835370478100744
+      },
+      "p_holm": 0.190915787579525,
+      "q_bh_exploratory": 0.04750459993257182
+    },
+    {
+      "labs": [
+        "GGT",
+        "UREA"
+      ],
+      "n": 274,
+      "n_nonsevere": 196,
+      "n_severe": 78,
+      "excluded": 12,
+      "status": "PASS",
+      "p_lrt": 0.006919920333161699,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.281856626281829,
+        1.8477397430647404
+      ],
+      "scale_sd": [
+        0.6739751931087504,
+        0.2812429868973163
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.2,
+      "log_likelihood_reduced": -148.94847729452678,
+      "log_likelihood_full": -145.30165822440625,
+      "effect": {
+        "beta": 0.40556711307218424,
+        "se": 0.1611801356119154,
+        "OR": 1.5001530152500546,
+        "OR_ci95": [
+          1.0938021660750907,
+          2.0574644473773462
+        ],
+        "p_wald": 0.011861603324754189
+      },
+      "statistic": 7.2936381402410575,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "GGT": {
+          "linear": -0.06642100148240439,
+          "quadratic": 0.05864695459460135
+        },
+        "UREA": {
+          "linear": 0.18362187089491888,
+          "quadratic": 0.26749739204467105
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09417747900553511,
+        "severe": 0.30573123393574575,
+        "difference": 0.39990871294128083
+      },
+      "p_holm": 0.05535936266529359,
+      "q_bh_exploratory": 0.04750459993257182
+    },
+    {
+      "labs": [
+        "ALT",
+        "UREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.03910172416417382,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        2.768008312563899,
+        1.8554245008872476
+      ],
+      "scale_sd": [
+        0.5105986578522422,
+        0.27898868728875326
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -154.1020266489599,
+      "log_likelihood_full": -151.9738053493258,
+      "effect": {
+        "beta": 0.28852652463760026,
+        "se": 0.14898934991463195,
+        "OR": 1.334459745114601,
+        "OR_ci95": [
+          0.9965188380680493,
+          1.787003660446328
+        ],
+        "p_wald": 0.05279939033973918
+      },
+      "statistic": 4.256442599268212,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "ALT": {
+          "linear": 0.13292980835979207,
+          "quadratic": 0.06218745188670372
+        },
+        "UREA": {
+          "linear": 0.06276576045965199,
+          "quadratic": 0.22696012344412966
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.07033417072768851,
+        "severe": 0.4735357877946937,
+        "difference": 0.4032016170670052
+      },
+      "p_holm": 0.190915787579525,
+      "q_bh_exploratory": 0.05213563221889842
+    },
+    {
+      "labs": [
+        "AST",
+        "UREA"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.13370809260775268,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        3.0819373921255377,
+        1.8554245008872476
+      ],
+      "scale_sd": [
+        0.37387702001073364,
+        0.27898868728875326
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -154.55700804452147,
+      "log_likelihood_full": -153.43255036490888,
+      "effect": {
+        "beta": 0.1981233515921618,
+        "se": 0.13777875839056897,
+        "OR": 1.2191127640477188,
+        "OR_ci95": [
+          0.9306071534413694,
+          1.597060506109365
+        ],
+        "p_wald": 0.15043920872145106
+      },
+      "statistic": 2.2489153592251796,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "AST": {
+          "linear": 0.00026584429978087395,
+          "quadratic": 0.07805980572262812
+        },
+        "UREA": {
+          "linear": 0.08901973199674854,
+          "quadratic": 0.2611843885557829
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": 0.01503920807786992,
+        "severe": 0.32209068792205714,
+        "difference": 0.30705147984418724
+      },
+      "p_holm": 0.21196343056716674,
+      "q_bh_exploratory": 0.13370809260775268
+    },
+    {
+      "labs": [
+        "NEUT#",
+        "AST"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.027371465523554257,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.5211638348974956,
+        3.0803030027173395
+      ],
+      "scale_sd": [
+        0.32301177255484653,
+        0.3729912900124423
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -155.9610166919838,
+      "log_likelihood_full": -153.52740369109227,
+      "effect": {
+        "beta": 0.3944067819289338,
+        "se": 0.18665689775412653,
+        "OR": 1.4835038885259146,
+        "OR_ci95": [
+          1.0289779055625508,
+          2.1388056783088287
+        ],
+        "p_wald": 0.03460042077428246
+      },
+      "statistic": 4.867226001783024,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "NEUT#": {
+          "linear": 0.4138425036571411,
+          "quadratic": -0.1366022880271625
+        },
+        "AST": {
+          "linear": 0.024280182298221334,
+          "quadratic": 0.05523998149704296
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09382242304942015,
+        "severe": 0.2897811868247306,
+        "difference": 0.38360360987415076
+      },
+      "p_holm": 0.190915787579525,
+      "q_bh_exploratory": 0.04750459993257182
+    },
+    {
+      "labs": [
+        "NEUT#",
+        "ALT"
+      ],
+      "n": 284,
+      "n_nonsevere": 205,
+      "n_severe": 79,
+      "excluded": 2,
+      "status": "PASS",
+      "p_lrt": 0.10598171528358337,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        1.5211638348974956,
+        2.764515561533988
+      ],
+      "scale_sd": [
+        0.32301177255484653,
+        0.5064860900559394
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -154.45772418294018,
+      "log_likelihood_full": -153.1511540998737,
+      "effect": {
+        "beta": 0.24345143528045973,
+        "se": 0.15629544614270177,
+        "OR": 1.2756443650254952,
+        "OR_ci95": [
+          0.9390542660653323,
+          1.7328802017370162
+        ],
+        "p_wald": 0.11931952674764264
+      },
+      "statistic": 2.6131401661329505,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "NEUT#": {
+          "linear": 0.3423356922184291,
+          "quadratic": -0.1915679289313649
+        },
+        "ALT": {
+          "linear": 0.1369938545686444,
+          "quadratic": 0.10953698768128804
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.03451422311711811,
+        "severe": 0.3518903101013335,
+        "difference": 0.3864045332184516
+      },
+      "p_holm": 0.21196343056716674,
+      "q_bh_exploratory": 0.12112196032409528
+    },
+    {
+      "labs": [
+        "WBC",
+        "ALT"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.02969037495785739,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        5.944650349650347,
+        2.768008312563899
+      ],
+      "scale_sd": [
+        2.100364200049488,
+        0.5105986578522422
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -155.86996869720426,
+      "log_likelihood_full": -153.50640330832815,
+      "effect": {
+        "beta": 0.3108901755742043,
+        "se": 0.15116847843308048,
+        "OR": 1.3646393422239484,
+        "OR_ci95": [
+          1.0147125823019523,
+          1.8352394232865208
+        ],
+        "p_wald": 0.03972657605620747
+      },
+      "statistic": 4.7271307777522225,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "WBC": {
+          "linear": 0.39290413894467047,
+          "quadratic": -0.18102065528355027
+        },
+        "ALT": {
+          "linear": 0.1321175831943573,
+          "quadratic": 0.12016887444667637
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.011558544681017857,
+        "severe": 0.31730359382962925,
+        "difference": 0.3288621385106471
+      },
+      "p_holm": 0.190915787579525,
+      "q_bh_exploratory": 0.04750459993257182
+    },
+    {
+      "labs": [
+        "WBC",
+        "AST"
+      ],
+      "n": 286,
+      "n_nonsevere": 207,
+      "n_severe": 79,
+      "excluded": 0,
+      "status": "PASS",
+      "p_lrt": 0.02727368393993214,
+      "context_reference": {
+        "sex": "女",
+        "underlying_disease": "2",
+        "drug_type": "1"
+      },
+      "dropped_redundant_context": [],
+      "context_terms": [
+        "intercept",
+        "age",
+        "sex=男",
+        "underlying_disease=4",
+        "underlying_disease=3",
+        "underlying_disease=1",
+        "underlying_disease=7",
+        "underlying_disease=6",
+        "underlying_disease=5",
+        "drug_type=2",
+        "drug_type=3"
+      ],
+      "scale_mean": [
+        5.944650349650347,
+        3.0819373921255377
+      ],
+      "scale_sd": [
+        2.100364200049488,
+        0.37387702001073364
+      ],
+      "n_parameters_full": 16,
+      "events_per_parameter": 5.266666666666667,
+      "log_likelihood_reduced": -157.01224225851948,
+      "log_likelihood_full": -154.57554130622944,
+      "effect": {
+        "beta": 0.3886580710068956,
+        "se": 0.18378738389660193,
+        "OR": 1.4750001197922957,
+        "OR_ci95": [
+          1.0288497367434781,
+          2.114619147664449
+        ],
+        "p_wald": 0.034454183204051435
+      },
+      "statistic": 4.873401904580078,
+      "df": 1,
+      "quadratic_main_effect_coefficients": {
+        "WBC": {
+          "linear": 0.4434949776296514,
+          "quadratic": -0.14263283348072636
+        },
+        "AST": {
+          "linear": 0.06258713790150316,
+          "quadratic": 0.08286161964719138
+        }
+      },
+      "adjusted_pair_correlations": {
+        "nonsevere": -0.09995232087417974,
+        "severe": 0.23203434180078397,
+        "difference": 0.3319866626749637
+      },
+      "p_holm": 0.190915787579525,
+      "q_bh_exploratory": 0.04750459993257182
+    }
+  ],
+  "interaction_sensitivity": {
+    "winsorized": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 274,
+        "n_nonsevere": 196,
+        "n_severe": 78,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.025631666027186657,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.76058256281173,
+          3.281856626281829
+        ],
+        "scale_sd": [
+          0.5175162360103049,
+          0.6739751931087504
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.0,
+        "log_likelihood_reduced": -153.46282040909074,
+        "log_likelihood_full": -150.97247229775053,
+        "effect": {
+          "beta": 0.31582999774474796,
+          "se": 0.1498447279740863,
+          "OR": 1.3713970952086743,
+          "OR_ci95": [
+            1.022386630163858,
+            1.8395486964118113
+          ],
+          "p_wald": 0.03505563925638714
+        },
+        "statistic": 4.980696222680422,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.24847873902069587,
+            "se": 0.1687035393467624,
+            "OR": 1.2820735639400314,
+            "OR_ci95": [
+              0.9211115587948284,
+              1.7844881085897002
+            ],
+            "p_wald": 0.14078552199763997
+          },
+          "GGT": {
+            "beta": -0.2218220752561491,
+            "se": 0.1853909834128498,
+            "OR": 0.8010578796738314,
+            "OR_ci95": [
+              0.5570046305000909,
+              1.152043791828818
+            ],
+            "p_wald": 0.23149778853569136
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.2698729943979895,
+          "severe": 0.6495980929837333,
+          "difference": 0.37972509858574377
+        },
+        "p_holm": 0.10252666410874663,
+        "q_bh_exploratory": 0.037598597304260746
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 274,
+        "n_nonsevere": 196,
+        "n_severe": 78,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.0027233487089727516,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.281856626281829,
+          1.8477397430647404
+        ],
+        "scale_sd": [
+          0.6739751931087504,
+          0.2812429868973163
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.0,
+        "log_likelihood_reduced": -153.5120783813469,
+        "log_likelihood_full": -149.02001489305815,
+        "effect": {
+          "beta": 0.48705859736827295,
+          "se": 0.1741598466097681,
+          "OR": 1.6275219750890149,
+          "OR_ci95": [
+            1.1568624666165954,
+            2.2896652418368384
+          ],
+          "p_wald": 0.005164051722275662
+        },
+        "statistic": 8.9841269765775,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "GGT": {
+            "beta": -0.053471131516220606,
+            "se": 0.16502627002741316,
+            "OR": 0.9479333060060766,
+            "OR_ci95": [
+              0.6859732286749558,
+              1.309930934726602
+            ],
+            "p_wald": 0.7459260144532183
+          },
+          "UREA": {
+            "beta": 0.2658232302075931,
+            "se": 0.15977515173983184,
+            "OR": 1.3045044413251499,
+            "OR_ci95": [
+              0.9537723023278405,
+              1.7842118431030978
+            ],
+            "p_wald": 0.09616575131925238
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.097804323709682,
+          "severe": 0.32015650977111604,
+          "difference": 0.41796083348079804
+        },
+        "p_holm": 0.021786789671782013,
+        "q_bh_exploratory": 0.012837123211771143
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 286,
+        "n_nonsevere": 207,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.0032092808029427857,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.768008312563899,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.5105986578522422,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -158.79680357785435,
+        "log_likelihood_full": -154.4545549160112,
+        "effect": {
+          "beta": 0.41179238525796363,
+          "se": 0.15051870121572022,
+          "OR": 1.509521004979339,
+          "OR_ci95": [
+            1.1238734451791457,
+            2.0275002263360853
+          ],
+          "p_wald": 0.006222466076012271
+        },
+        "statistic": 8.684497323686287,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.16503454691194733,
+            "se": 0.15715183648443343,
+            "OR": 1.1794338638054185,
+            "OR_ci95": [
+              0.8667736640846336,
+              1.6048759863510942
+            ],
+            "p_wald": 0.29364463179375366
+          },
+          "UREA": {
+            "beta": 0.08402600363344162,
+            "se": 0.15903759090462008,
+            "OR": 1.0876571764796257,
+            "OR_ci95": [
+              0.7963775100329077,
+              1.4854740605353716
+            ],
+            "p_wald": 0.5972630120122145
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.069950864527282,
+          "severe": 0.47507440702974346,
+          "difference": 0.40512354250246146
+        },
+        "p_holm": 0.0224649656205995,
+        "q_bh_exploratory": 0.012837123211771143
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 286,
+        "n_nonsevere": 207,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.05821781139047981,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.0819373921255377,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.37387702001073364,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -159.36869908819278,
+        "log_likelihood_full": -157.57497836521665,
+        "effect": {
+          "beta": 0.2818812800150615,
+          "se": 0.1547063863789749,
+          "OR": 1.3256213328998045,
+          "OR_ci95": [
+            0.9788883719594095,
+            1.795170898517856
+          ],
+          "p_wald": 0.06844886185350359
+        },
+        "statistic": 3.5874414459522654,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "AST": {
+            "beta": 0.10174419432789009,
+            "se": 0.16214383211348,
+            "OR": 1.1071002329832478,
+            "OR_ci95": [
+              0.8056935038839471,
+              1.5212620183271437
+            ],
+            "p_wald": 0.5303358214191239
+          },
+          "UREA": {
+            "beta": 0.13099232206096498,
+            "se": 0.15301697186490487,
+            "OR": 1.1399590287424644,
+            "OR_ci95": [
+              0.8445803249889532,
+              1.5386417949393503
+            ],
+            "p_wald": 0.3919623761676737
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.021932737947961047,
+          "severe": 0.3314753130382244,
+          "difference": 0.3095425750902634
+        },
+        "p_holm": 0.11643562278095962,
+        "q_bh_exploratory": 0.06653464158911979
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 284,
+        "n_nonsevere": 205,
+        "n_severe": 79,
+        "excluded": 2,
+        "status": "PASS",
+        "p_lrt": 0.014605815531578522,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          3.0803030027173395
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.3729912900124423
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -157.82007837781285,
+        "log_likelihood_full": -154.8383763935489,
+        "effect": {
+          "beta": 0.426188372014919,
+          "se": 0.1832782934912263,
+          "OR": 1.5314092226056064,
+          "OR_ci95": [
+            1.0692628840047307,
+            2.1932999285432335
+          ],
+          "p_wald": 0.020052613678743666
+        },
+        "statistic": 5.963403968527871,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.3540306144059806,
+            "se": 0.16859276601481143,
+            "OR": 1.4247988051812672,
+            "OR_ci95": [
+              1.023875426044041,
+              1.9827135055770404
+            ],
+            "p_wald": 0.03573624794706291
+          },
+          "AST": {
+            "beta": 0.09238415836064162,
+            "se": 0.1653051064622281,
+            "OR": 1.096786080703363,
+            "OR_ci95": [
+              0.7932571010098157,
+              1.516456272869543
+            ],
+            "p_wald": 0.5762500588382562
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.09824082647964341,
+          "severe": 0.2853025002617567,
+          "difference": 0.3835433267414001
+        },
+        "p_holm": 0.08763489318947112,
+        "q_bh_exploratory": 0.03369949764221091
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 284,
+        "n_nonsevere": 205,
+        "n_severe": 79,
+        "excluded": 2,
+        "status": "PASS",
+        "p_lrt": 0.07932792511574435,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          2.764515561533988
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.5064860900559394
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -157.15769395916618,
+        "log_likelihood_full": -155.61838515914513,
+        "effect": {
+          "beta": 0.25784529942323786,
+          "se": 0.15050716250235568,
+          "OR": 1.2941385991499044,
+          "OR_ci95": [
+            0.963538032630614,
+            1.7381718801874562
+          ],
+          "p_wald": 0.08668011568365855
+        },
+        "statistic": 3.0786176000420937,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.2573493074981325,
+            "se": 0.16759252992720652,
+            "OR": 1.2934968760126617,
+            "OR_ci95": [
+              0.9313445211317962,
+              1.79647179995355
+            ],
+            "p_wald": 0.12464498035802556
+          },
+          "ALT": {
+            "beta": 0.17626375906056685,
+            "se": 0.15050153188914145,
+            "OR": 1.1927526164747178,
+            "OR_ci95": [
+              0.8880619072394323,
+              1.6019815651474838
+            ],
+            "p_wald": 0.2415281016812747
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.027611334973018008,
+          "severe": 0.3339278025758581,
+          "difference": 0.36153913754887607
+        },
+        "p_holm": 0.11643562278095962,
+        "q_bh_exploratory": 0.07932792511574435
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 286,
+        "n_nonsevere": 207,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.028198947978195558,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          2.768008312563899
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.5105986578522422
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -158.64682431277453,
+        "log_likelihood_full": -156.23889280888508,
+        "effect": {
+          "beta": 0.3103444326921547,
+          "se": 0.14768158804681622,
+          "OR": 1.363894803198281,
+          "OR_ci95": [
+            1.0211136433772383,
+            1.8217453524945662
+          ],
+          "p_wald": 0.03560210064673987
+        },
+        "statistic": 4.815863007778887,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.15528015327055103,
+            "se": 0.16178658372134216,
+            "OR": 1.1679851301284097,
+            "OR_ci95": [
+              0.8505979348797265,
+              1.6038003482737977
+            ],
+            "p_wald": 0.33716400252262735
+          },
+          "ALT": {
+            "beta": 0.20356668405532213,
+            "se": 0.1492224350983784,
+            "OR": 1.225766894023293,
+            "OR_ci95": [
+              0.9149334812626483,
+              1.6422007820830744
+            ],
+            "p_wald": 0.17251003019934885
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.015156555038743752,
+          "severe": 0.30838274476267713,
+          "difference": 0.3235392998014209
+        },
+        "p_holm": 0.10252666410874663,
+        "q_bh_exploratory": 0.037598597304260746
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 286,
+        "n_nonsevere": 207,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.016849748821105456,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          3.0819373921255377
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.37387702001073364
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -159.29831130970305,
+        "log_likelihood_full": -156.44233299528432,
+        "effect": {
+          "beta": 0.4070174556896117,
+          "se": 0.1785510832255872,
+          "OR": 1.5023303296449995,
+          "OR_ci95": [
+            1.0587233157947382,
+            2.131809497061111
+          ],
+          "p_wald": 0.022633947759713932
+        },
+        "statistic": 5.71195662883747,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.2577724510883651,
+            "se": 0.16091313285312261,
+            "OR": 1.2940443267416974,
+            "OR_ci95": [
+              0.9440166323818732,
+              1.7738572204467096
+            ],
+            "p_wald": 0.10916988543005846
+          },
+          "AST": {
+            "beta": 0.15079550889093118,
+            "se": 0.16118451961486846,
+            "OR": 1.1627588599199994,
+            "OR_ci95": [
+              0.8477916709519039,
+              1.594741034438822
+            ],
+            "p_wald": 0.34950706443116974
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.10221012064263137,
+          "severe": 0.22338948403239997,
+          "difference": 0.32559960467503135
+        },
+        "p_holm": 0.08763489318947112,
+        "q_bh_exploratory": 0.03369949764221091
+      }
+    ],
+    "stage_II_III": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 266,
+        "n_nonsevere": 188,
+        "n_severe": 78,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.02054556078711483,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.76058256281173,
+          3.281856626281829
+        ],
+        "scale_sd": [
+          0.5175162360103049,
+          0.6739751931087504
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.0,
+        "log_likelihood_reduced": -150.43999370214107,
+        "log_likelihood_full": -147.75752649223546,
+        "effect": {
+          "beta": 0.28056499330513784,
+          "se": 0.1457662881148227,
+          "OR": 1.323877583046066,
+          "OR_ci95": [
+            0.9948814630236031,
+            1.7616690229259133
+          ],
+          "p_wald": 0.05425949971928014
+        },
+        "statistic": 5.36493441981122,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.23700442496541022,
+            "se": 0.16772553441989194,
+            "OR": 1.2674467261707978,
+            "OR_ci95": [
+              0.9123500080417182,
+              1.76075101608112
+            ],
+            "p_wald": 0.15764127109891823
+          },
+          "GGT": {
+            "beta": -0.20329190733080157,
+            "se": 0.18070174796484195,
+            "OR": 0.8160399985970698,
+            "OR_ci95": [
+              0.5726613064290912,
+              1.1628536306438269
+            ],
+            "p_wald": 0.2605833103722185
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.2692278563757986,
+          "severe": 0.6495458067988887,
+          "difference": 0.38031795042309013
+        },
+        "p_holm": 0.08218224314845932,
+        "q_bh_exploratory": 0.03287289725938373
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 266,
+        "n_nonsevere": 188,
+        "n_severe": 78,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.0029505555102102214,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.281856626281829,
+          1.8477397430647404
+        ],
+        "scale_sd": [
+          0.6739751931087504,
+          0.2812429868973163
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.0,
+        "log_likelihood_reduced": -150.39094383268343,
+        "log_likelihood_full": -145.9720467566313,
+        "effect": {
+          "beta": 0.46087346906756194,
+          "se": 0.16615982482512448,
+          "OR": 1.5854582290802905,
+          "OR_ci95": [
+            1.1447728084297264,
+            2.1957874764743917
+          ],
+          "p_wald": 0.005542690027927129
+        },
+        "statistic": 8.837794152104266,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "GGT": {
+            "beta": -0.01919870890009197,
+            "se": 0.15273042733823405,
+            "OR": 0.9809844125407037,
+            "OR_ci95": [
+              0.7272064650493959,
+              1.3233248931339776
+            ],
+            "p_wald": 0.8999668405008985
+          },
+          "UREA": {
+            "beta": 0.25114255701743343,
+            "se": 0.15878728495012762,
+            "OR": 1.2854933273642746,
+            "OR_ci95": [
+              0.9416940897006781,
+              1.7548088203710892
+            ],
+            "p_wald": 0.11373431512864102
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.09997672319336808,
+          "severe": 0.3052622407103884,
+          "difference": 0.40523896390375647
+        },
+        "p_holm": 0.02360444408168177,
+        "q_bh_exploratory": 0.017436695636277363
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 278,
+        "n_nonsevere": 199,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.004359173909069341,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.768008312563899,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.5105986578522422,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -155.68081464604955,
+        "log_likelihood_full": -151.61691733565928,
+        "effect": {
+          "beta": 0.3902737895823456,
+          "se": 0.14808225004980458,
+          "OR": 1.4773852312001678,
+          "OR_ci95": [
+            1.1052128189221677,
+            1.974884007857389
+          ],
+          "p_wald": 0.00840083780491983
+        },
+        "statistic": 8.127794620780548,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.1608362238912444,
+            "se": 0.1547841074699187,
+            "OR": 1.1744925992338662,
+            "OR_ci95": [
+              0.8671571580549946,
+              1.5907530173067432
+            ],
+            "p_wald": 0.2987580572516281
+          },
+          "UREA": {
+            "beta": 0.081355462745066,
+            "se": 0.15756434417102036,
+            "OR": 1.0847564185376133,
+            "OR_ci95": [
+              0.7965503185288063,
+              1.4772406214485694
+            ],
+            "p_wald": 0.6056227726233427
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.07162945692451599,
+          "severe": 0.4714923955022041,
+          "difference": 0.3998629385776881
+        },
+        "p_holm": 0.030514217363485384,
+        "q_bh_exploratory": 0.017436695636277363
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 278,
+        "n_nonsevere": 199,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.09083502448009045,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.0819373921255377,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.37387702001073364,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -156.09278092955014,
+        "log_likelihood_full": -154.6630246857267,
+        "effect": {
+          "beta": 0.24841666612904645,
+          "se": 0.15296793183450794,
+          "OR": 1.281993984396502,
+          "OR_ci95": [
+            0.9499034120752745,
+            1.73018493789617
+          ],
+          "p_wald": 0.1043803502863057
+        },
+        "statistic": 2.859512487646896,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "AST": {
+            "beta": 0.12320348694421006,
+            "se": 0.15807264377728153,
+            "OR": 1.1311145645773806,
+            "OR_ci95": [
+              0.8297646257851249,
+              1.5419073294290986
+            ],
+            "p_wald": 0.4357379084493135
+          },
+          "UREA": {
+            "beta": 0.122313410415125,
+            "se": 0.15174033504045756,
+            "OR": 1.1301082339738069,
+            "OR_ci95": [
+              0.8393796421245938,
+              1.5215339476935075
+            ],
+            "p_wald": 0.42020218989232316
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.029497905357836366,
+          "severe": 0.3164715808727798,
+          "difference": 0.28697367551494346
+        },
+        "p_holm": 0.13739516262141074,
+        "q_bh_exploratory": 0.09083502448009045
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 276,
+        "n_nonsevere": 197,
+        "n_severe": 79,
+        "excluded": 2,
+        "status": "PASS",
+        "p_lrt": 0.013484826388140664,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          3.0803030027173395
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.3729912900124423
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -154.49335305891543,
+        "log_likelihood_full": -151.44116970508514,
+        "effect": {
+          "beta": 0.42161613742002074,
+          "se": 0.18005945374655202,
+          "OR": 1.5244232433174985,
+          "OR_ci95": [
+            1.0711213528188224,
+            2.1695639048283613
+          ],
+          "p_wald": 0.01920444680098536
+        },
+        "statistic": 6.104366707660574,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.33823047994318095,
+            "se": 0.16656507735925477,
+            "OR": 1.4024637059132943,
+            "OR_ci95": [
+              1.0118384535433829,
+              1.9438917739448407
+            ],
+            "p_wald": 0.0422934947875228
+          },
+          "AST": {
+            "beta": 0.10825388814691551,
+            "se": 0.16400840389106083,
+            "OR": 1.1143306248124663,
+            "OR_ci95": [
+              0.8079972074110529,
+              1.5368032587311085
+            ],
+            "p_wald": 0.5092211911885122
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.09549913178056614,
+          "severe": 0.29212342618709247,
+          "difference": 0.3876225579676586
+        },
+        "p_holm": 0.08090895832884398,
+        "q_bh_exploratory": 0.030525510814362476
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 276,
+        "n_nonsevere": 197,
+        "n_severe": 79,
+        "excluded": 2,
+        "status": "PASS",
+        "p_lrt": 0.06869758131070537,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          2.764515561533988
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.5064860900559394
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -154.05401814354025,
+        "log_likelihood_full": -152.39708370986278,
+        "effect": {
+          "beta": 0.2574454030539976,
+          "se": 0.14558349332627282,
+          "OR": 1.2936211812864684,
+          "OR_ci95": [
+            0.9724924173308663,
+            1.7207905489546316
+          ],
+          "p_wald": 0.07699915917609054
+        },
+        "statistic": 3.313868867354927,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.24356254196381827,
+            "se": 0.16667527777413146,
+            "OR": 1.27578610551405,
+            "OR_ci95": [
+              0.9202453133041392,
+              1.768691634167311
+            ],
+            "p_wald": 0.14393319809103117
+          },
+          "ALT": {
+            "beta": 0.17513190238268547,
+            "se": 0.14961299858457708,
+            "OR": 1.191403355189943,
+            "OR_ci95": [
+              0.8886034673401456,
+              1.5973851182537753
+            ],
+            "p_wald": 0.24177323536209927
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.018250827981492676,
+          "severe": 0.3525167932764187,
+          "difference": 0.3707676212579114
+        },
+        "p_holm": 0.13739516262141074,
+        "q_bh_exploratory": 0.078511521497949
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 278,
+        "n_nonsevere": 199,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.027571527552908485,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          2.768008312563899
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.5105986578522422
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -155.58815653238761,
+        "log_likelihood_full": -153.16082591287454,
+        "effect": {
+          "beta": 0.30404769542741533,
+          "se": 0.14383127973428325,
+          "OR": 1.3553336977681087,
+          "OR_ci95": [
+            1.0223905557839208,
+            1.7967003137047803
+          ],
+          "p_wald": 0.03452217402291791
+        },
+        "statistic": 4.854661239026143,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.13732344046657066,
+            "se": 0.15931090991460153,
+            "OR": 1.1471991391452883,
+            "OR_ci95": [
+              0.8395240076542219,
+              1.567633388511438
+            ],
+            "p_wald": 0.3886963739885837
+          },
+          "ALT": {
+            "beta": 0.20541483495551466,
+            "se": 0.14776125603679552,
+            "OR": 1.228034390904693,
+            "OR_ci95": [
+              0.9192548293971324,
+              1.640533633349182
+            ],
+            "p_wald": 0.16447403600588106
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.004109494967689469,
+          "severe": 0.31879930302626386,
+          "difference": 0.3146898080585744
+        },
+        "p_holm": 0.08271458265872546,
+        "q_bh_exploratory": 0.03676203673721131
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 278,
+        "n_nonsevere": 199,
+        "n_severe": 79,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.015262755407181238,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          3.0819373921255377
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.37387702001073364
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 6.076923076923077,
+        "log_likelihood_reduced": -156.0251353677015,
+        "log_likelihood_full": -153.08219463367715,
+        "effect": {
+          "beta": 0.40360606347056804,
+          "se": 0.17610708652328086,
+          "OR": 1.4972140234733389,
+          "OR_ci95": [
+            1.0601840408140615,
+            2.114396883737256
+          ],
+          "p_wald": 0.021915927058541007
+        },
+        "statistic": 5.885881468048694,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.236743180631192,
+            "se": 0.15839111086962487,
+            "OR": 1.26711565614163,
+            "OR_ci95": [
+              0.9289524810294129,
+              1.7283791354537503
+            ],
+            "p_wald": 0.13499936928262599
+          },
+          "AST": {
+            "beta": 0.1683222960057385,
+            "se": 0.16074593701683998,
+            "OR": 1.1833179278376673,
+            "OR_ci95": [
+              0.8635236862913332,
+              1.6215436131877234
+            ],
+            "p_wald": 0.29503846854958926
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.10021212677407294,
+          "severe": 0.2342467461704031,
+          "difference": 0.334458872944476
+        },
+        "p_holm": 0.08090895832884398,
+        "q_bh_exploratory": 0.030525510814362476
+      }
+    ],
+    "malignancy_only": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 243,
+        "n_nonsevere": 168,
+        "n_severe": 75,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.008939017903788721,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.76058256281173,
+          3.281856626281829
+        ],
+        "scale_sd": [
+          0.5175162360103049,
+          0.6739751931087504
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.25,
+        "log_likelihood_reduced": -144.22729570124852,
+        "log_likelihood_full": -140.80981054244765,
+        "effect": {
+          "beta": 0.3345083164358576,
+          "se": 0.15591717508499325,
+          "OR": 1.3972532098616615,
+          "OR_ci95": [
+            1.0293384030220911,
+            1.8966712275931827
+          ],
+          "p_wald": 0.03191903004934693
+        },
+        "statistic": 6.834970317601744,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.1774740091359033,
+            "se": 0.17084436521255822,
+            "OR": 1.194197019286668,
+            "OR_ci95": [
+              0.8543837811931421,
+              1.6691638491564211
+            ],
+            "p_wald": 0.2988953583691881
+          },
+          "GGT": {
+            "beta": -0.1952438234707057,
+            "se": 0.1857811336985606,
+            "OR": 0.8226340561105994,
+            "OR_ci95": [
+              0.5715700937555492,
+              1.1839786540028476
+            ],
+            "p_wald": 0.2932886228418955
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.2512411285609819,
+          "severe": 0.6561028406547738,
+          "difference": 0.40486171209379185
+        },
+        "p_holm": 0.05363410742273233,
+        "q_bh_exploratory": 0.023837381076769925
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 243,
+        "n_nonsevere": 168,
+        "n_severe": 75,
+        "excluded": 12,
+        "status": "PASS",
+        "p_lrt": 0.0023197705007688943,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.281856626281829,
+          1.8477397430647404
+        ],
+        "scale_sd": [
+          0.6739751931087504,
+          0.2812429868973163
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.25,
+        "log_likelihood_reduced": -143.98110575147825,
+        "log_likelihood_full": -139.34232105240432,
+        "effect": {
+          "beta": 0.48131415180030307,
+          "se": 0.16930587206432626,
+          "OR": 1.618199565365618,
+          "OR_ci95": [
+            1.1612311054981364,
+            2.2549945665003355
+          ],
+          "p_wald": 0.004470966112333855
+        },
+        "statistic": 9.277569398147875,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "GGT": {
+            "beta": -0.015820763577338096,
+            "se": 0.15633986223885607,
+            "OR": 0.9843037273244073,
+            "OR_ci95": [
+              0.7245233686229835,
+              1.3372292317722034
+            ],
+            "p_wald": 0.9193959134551576
+          },
+          "UREA": {
+            "beta": 0.20946866829469146,
+            "se": 0.1630001078855771,
+            "OR": 1.2330227418004185,
+            "OR_ci95": [
+              0.895829053568924,
+              1.6971375015579893
+            ],
+            "p_wald": 0.19876328009049837
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.06178879787459225,
+          "severe": 0.3055919887410352,
+          "difference": 0.36738078661562745
+        },
+        "p_holm": 0.018558164006151154,
+        "q_bh_exploratory": 0.01728165288711176
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 255,
+        "n_nonsevere": 179,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.00432041322177794,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.768008312563899,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.5105986578522422,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -149.46420555949584,
+        "log_likelihood_full": -145.39221097318207,
+        "effect": {
+          "beta": 0.39333939825640374,
+          "se": 0.14954607083704538,
+          "OR": 1.4819212654804244,
+          "OR_ci95": [
+            1.1054300948907305,
+            1.9866390893765034
+          ],
+          "p_wald": 0.008532907151077579
+        },
+        "statistic": 8.143989172627528,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.1339221088719421,
+            "se": 0.1561983295872506,
+            "OR": 1.1433037629565195,
+            "OR_ci95": [
+              0.8417931234323162,
+              1.552808472776313
+            ],
+            "p_wald": 0.39123213202643303
+          },
+          "UREA": {
+            "beta": 0.0665794439435295,
+            "se": 0.16201345132419523,
+            "OR": 1.0688458740335962,
+            "OR_ci95": [
+              0.7780526483728791,
+              1.4683215908689202
+            ],
+            "p_wald": 0.6811091252236317
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.10426772710137114,
+          "severe": 0.48088165625516965,
+          "difference": 0.37661392915379854
+        },
+        "p_holm": 0.030242892552445583,
+        "q_bh_exploratory": 0.01728165288711176
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 255,
+        "n_nonsevere": 179,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.09849841209516655,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.0819373921255377,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.37387702001073364,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -149.76269381836718,
+        "log_likelihood_full": -148.3978488994286,
+        "effect": {
+          "beta": 0.2454282213344673,
+          "se": 0.15397304739742462,
+          "OR": 1.2781685350662468,
+          "OR_ci95": [
+            0.9452050355806189,
+            1.7284237202882016
+          ],
+          "p_wald": 0.11094304101147369
+        },
+        "statistic": 2.7296898378771743,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "AST": {
+            "beta": 0.09741387443627114,
+            "se": 0.1600897308712137,
+            "OR": 1.1023164998449735,
+            "OR_ci95": [
+              0.8054483239989547,
+              1.5086028856545868
+            ],
+            "p_wald": 0.5428589161123989
+          },
+          "UREA": {
+            "beta": 0.10455634210402925,
+            "se": 0.1555313478443604,
+            "OR": 1.1102179441189965,
+            "OR_ci95": [
+              0.8185019513333917,
+              1.5059021929463379
+            ],
+            "p_wald": 0.5014229443874308
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.09457385948532873,
+          "severe": 0.3263321793359353,
+          "difference": 0.23175831985060655
+        },
+        "p_holm": 0.09849841209516655,
+        "q_bh_exploratory": 0.09849841209516655
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 254,
+        "n_nonsevere": 178,
+        "n_severe": 76,
+        "excluded": 1,
+        "status": "PASS",
+        "p_lrt": 0.019424890700559784,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          3.0803030027173395
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.3729912900124423
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -147.33727669757167,
+        "log_likelihood_full": -144.60584953449046,
+        "effect": {
+          "beta": 0.41150267075115865,
+          "se": 0.18514923971841563,
+          "OR": 1.5090837381901943,
+          "OR_ci95": [
+            1.0498180139898337,
+            2.1692652426634247
+          ],
+          "p_wald": 0.026246440376040386
+        },
+        "statistic": 5.4628543261624145,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.41531367503558847,
+            "se": 0.17217535194354117,
+            "OR": 1.5148458354968235,
+            "OR_ci95": [
+              1.0809671894926576,
+              2.1228747066773535
+            ],
+            "p_wald": 0.01585852821127143
+          },
+          "AST": {
+            "beta": 0.06349905332093446,
+            "se": 0.16987067914179532,
+            "OR": 1.065558477059086,
+            "OR_ci95": [
+              0.7638060679296215,
+              1.4865224507971546
+            ],
+            "p_wald": 0.7085470160731718
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.06006246080018888,
+          "severe": 0.29531264595935847,
+          "difference": 0.35537510675954737
+        },
+        "p_holm": 0.07769956280223914,
+        "q_bh_exploratory": 0.02718097703704948
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 254,
+        "n_nonsevere": 178,
+        "n_severe": 76,
+        "excluded": 1,
+        "status": "PASS",
+        "p_lrt": 0.036960209771026195,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          2.764515561533988
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.5064860900559394
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -147.01695694234576,
+        "log_likelihood_full": -144.8408347991013,
+        "effect": {
+          "beta": 0.305595366422388,
+          "se": 0.15133713603429202,
+          "OR": 1.3574329324639565,
+          "OR_ci95": [
+            1.009020471708049,
+            1.8261514189286365
+          ],
+          "p_wald": 0.04345585047519881
+        },
+        "statistic": 4.35224428648894,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.32083777934194585,
+            "se": 0.17251347933313374,
+            "OR": 1.3782819769483698,
+            "OR_ci95": [
+              0.9828660575213267,
+              1.9327773031163882
+            ],
+            "p_wald": 0.06291611599498005
+          },
+          "ALT": {
+            "beta": 0.1242155778387908,
+            "se": 0.15291507728905906,
+            "OR": 1.1322599348405546,
+            "OR_ci95": [
+              0.8390437182189836,
+              1.5279448879808453
+            ],
+            "p_wald": 0.416609529457059
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.05303800300358984,
+          "severe": 0.38245017862306024,
+          "difference": 0.4354881816266501
+        },
+        "p_holm": 0.07769956280223914,
+        "q_bh_exploratory": 0.04224023973831565
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 255,
+        "n_nonsevere": 179,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.015334125074157554,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          2.768008312563899
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.5105986578522422
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -148.85061949402495,
+        "log_likelihood_full": -145.91178588973935,
+        "effect": {
+          "beta": 0.34186465475039574,
+          "se": 0.14804729028146743,
+          "OR": 1.4075697767385844,
+          "OR_ci95": [
+            1.0530569316029432,
+            1.8814297849709636
+          ],
+          "p_wald": 0.020934789006341787
+        },
+        "statistic": 5.877667208571211,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.19325388684004166,
+            "se": 0.16284776687254504,
+            "OR": 1.2131907675925349,
+            "OR_ci95": [
+              0.881683728990513,
+              1.6693421803949395
+            ],
+            "p_wald": 0.235340058312541
+          },
+          "ALT": {
+            "beta": 0.16238358613639903,
+            "se": 0.15033020565114427,
+            "OR": 1.1763113715260278,
+            "OR_ci95": [
+              0.8761147506532128,
+              1.5793689602301306
+            ],
+            "p_wald": 0.28006231525874026
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.01688732800248163,
+          "severe": 0.33134078525601923,
+          "difference": 0.34822811325850084
+        },
+        "p_holm": 0.07667062537078777,
+        "q_bh_exploratory": 0.02718097703704948
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 255,
+        "n_nonsevere": 179,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.02038573277778711,
+        "context_reference": {
+          "sex": "男",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=女",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          3.0819373921255377
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.37387702001073364
+        ],
+        "n_parameters_full": 13,
+        "events_per_parameter": 6.333333333333333,
+        "log_likelihood_reduced": -149.1573466103894,
+        "log_likelihood_full": -146.46806811519372,
+        "effect": {
+          "beta": 0.3925506651333123,
+          "se": 0.17835368106437008,
+          "OR": 1.4807528859229258,
+          "OR_ci95": [
+            1.043921060169319,
+            2.1003782688448105
+          ],
+          "p_wald": 0.027738320889544872
+        },
+        "statistic": 5.37855699039136,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.2848297741794561,
+            "se": 0.1609592068958299,
+            "OR": 1.3295356875541595,
+            "OR_ci95": [
+              0.9698203078191836,
+              1.8226728500406704
+            ],
+            "p_wald": 0.07679756714961646
+          },
+          "AST": {
+            "beta": 0.11921058865625522,
+            "se": 0.1633608327955839,
+            "OR": 1.1266071439935361,
+            "OR_ci95": [
+              0.8179363475750407,
+              1.551763362345047
+            ],
+            "p_wald": 0.46555041883624715
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.05393135584426368,
+          "severe": 0.23772463605964858,
+          "difference": 0.2916559919039123
+        },
+        "p_holm": 0.07769956280223914,
+        "q_bh_exploratory": 0.02718097703704948
+      }
+    ],
+    "drug_bisphosphonate_only": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 183,
+        "n_nonsevere": 127,
+        "n_severe": 56,
+        "excluded": 7,
+        "status": "PASS",
+        "p_lrt": 0.05037685237790482,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          2.76058256281173,
+          3.281856626281829
+        ],
+        "scale_sd": [
+          0.5175162360103049,
+          0.6739751931087504
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.090909090909091,
+        "log_likelihood_reduced": -105.59759559927889,
+        "log_likelihood_full": -103.6831600546713,
+        "effect": {
+          "beta": 0.3353582330781897,
+          "se": 0.22441857717531055,
+          "OR": 1.3984412634200036,
+          "OR_ci95": [
+            0.9007801159148451,
+            2.1710492190977844
+          ],
+          "p_wald": 0.1350861042115609
+        },
+        "statistic": 3.82887108921517,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.24523020614710317,
+            "se": 0.21236462322410288,
+            "OR": 1.277915463341142,
+            "OR_ci95": [
+              0.8428242646367682,
+              1.9376138063018498
+            ],
+            "p_wald": 0.24818865625789877
+          },
+          "GGT": {
+            "beta": -0.14578649056257412,
+            "se": 0.22208753217279822,
+            "OR": 0.8643422287079663,
+            "OR_ci95": [
+              0.5592995649307485,
+              1.3357555327624069
+            ],
+            "p_wald": 0.5115429406526701
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.3055180312482767,
+          "severe": 0.6474376888989432,
+          "difference": 0.34191965765066645
+        },
+        "p_holm": 0.15113055713371445,
+        "q_bh_exploratory": 0.06716913650387309
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 183,
+        "n_nonsevere": 127,
+        "n_severe": 56,
+        "excluded": 7,
+        "status": "PASS",
+        "p_lrt": 0.010232465595930195,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          3.281856626281829,
+          1.8477397430647404
+        ],
+        "scale_sd": [
+          0.6739751931087504,
+          0.2812429868973163
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.090909090909091,
+        "log_likelihood_reduced": -106.25920331082071,
+        "log_likelihood_full": -102.96221760386749,
+        "effect": {
+          "beta": 0.5231013653822437,
+          "se": 0.21910881782552535,
+          "OR": 1.6872523296566326,
+          "OR_ci95": [
+            1.0981818775284216,
+            2.5923032260729113
+          ],
+          "p_wald": 0.016967813123321705
+        },
+        "statistic": 6.593971413906445,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "GGT": {
+            "beta": -0.011912827129748707,
+            "se": 0.1830465534648706,
+            "OR": 0.9881578496634964,
+            "OR_ci95": [
+              0.6902665308273286,
+              1.4146071006531928
+            ],
+            "p_wald": 0.9481096195836664
+          },
+          "UREA": {
+            "beta": 0.16160654791547235,
+            "se": 0.19660897165184743,
+            "OR": 1.1753976876602568,
+            "OR_ci95": [
+              0.7995230188546207,
+              1.7279799224996313
+            ],
+            "p_wald": 0.41109434326370764
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.06940658361363058,
+          "severe": 0.32006600046263906,
+          "difference": 0.3894725840762696
+        },
+        "p_holm": 0.07162725917151137,
+        "q_bh_exploratory": 0.027793010531165074
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 190,
+        "n_nonsevere": 133,
+        "n_severe": 57,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.013896505265582537,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          2.768008312563899,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.5105986578522422,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -109.98123286571229,
+        "log_likelihood_full": -106.95561100837817,
+        "effect": {
+          "beta": 0.5016735773117025,
+          "se": 0.2199943338052044,
+          "OR": 1.6514828434202526,
+          "OR_ci95": [
+            1.0730366356374355,
+            2.5417543926552315
+          ],
+          "p_wald": 0.022584380053559706
+        },
+        "statistic": 6.051243714668232,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.22836014101531796,
+            "se": 0.1922065812417117,
+            "OR": 1.2565377747446584,
+            "OR_ci95": [
+              0.8621225614145054,
+              1.831395267941648
+            ],
+            "p_wald": 0.2347950353438305
+          },
+          "UREA": {
+            "beta": 0.005233939982041067,
+            "se": 0.19336309266896679,
+            "OR": 1.0052476609737466,
+            "OR_ci95": [
+              0.6881484062245564,
+              1.4684664685010331
+            ],
+            "p_wald": 0.9784055480705474
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.03589055128802205,
+          "severe": 0.45349522162296774,
+          "difference": 0.4176046703349457
+        },
+        "p_holm": 0.0729157083368871,
+        "q_bh_exploratory": 0.027793010531165074
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 190,
+        "n_nonsevere": 133,
+        "n_severe": 57,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.0013865610860168524,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          3.0819373921255377,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.37387702001073364,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -109.8748012874485,
+        "log_likelihood_full": -104.7630090041742,
+        "effect": {
+          "beta": 0.6726449450417308,
+          "se": 0.22907974368766704,
+          "OR": 1.95941301264066,
+          "OR_ci95": [
+            1.2506418478711367,
+            3.0698631751695067
+          ],
+          "p_wald": 0.003321618382739886
+        },
+        "statistic": 10.223584566548624,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "AST": {
+            "beta": 0.23512630666663945,
+            "se": 0.20824899699622085,
+            "OR": 1.2650685452332795,
+            "OR_ci95": [
+              0.8411088254993474,
+              1.9027245650270355
+            ],
+            "p_wald": 0.25887111772803006
+          },
+          "UREA": {
+            "beta": -0.015937860802295846,
+            "se": 0.19509818807622173,
+            "OR": 0.984188474837427,
+            "OR_ci95": [
+              0.671444925921378,
+              1.4426007504243774
+            ],
+            "p_wald": 0.9348920493161236
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.026721388045106473,
+          "severe": 0.4504505831089993,
+          "difference": 0.4771719711541058
+        },
+        "p_holm": 0.01109248868813482,
+        "q_bh_exploratory": 0.01109248868813482
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 189,
+        "n_nonsevere": 132,
+        "n_severe": 57,
+        "excluded": 1,
+        "status": "PASS",
+        "p_lrt": 0.01215261805614785,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          3.0803030027173395
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.3729912900124423
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -108.61911315773486,
+        "log_likelihood_full": -105.4748801153357,
+        "effect": {
+          "beta": 0.6059745141720223,
+          "se": 0.25539131645669205,
+          "OR": 1.8330376599482612,
+          "OR_ci95": [
+            1.1111735754166525,
+            3.023854361843244
+          ],
+          "p_wald": 0.01765718920740628
+        },
+        "statistic": 6.28846608479833,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.46433805204887185,
+            "se": 0.22036571467589852,
+            "OR": 1.590960707070133,
+            "OR_ci95": [
+              1.032960744389831,
+              2.4503893155555
+            ],
+            "p_wald": 0.03510676724974475
+          },
+          "AST": {
+            "beta": 0.12033722114298391,
+            "se": 0.19715038293962564,
+            "OR": 1.1278771314719824,
+            "OR_ci95": [
+              0.7663851498935179,
+              1.6598792707220575
+            ],
+            "p_wald": 0.5416081974634046
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.1276748715811689,
+          "severe": 0.27507673784071407,
+          "difference": 0.40275160942188293
+        },
+        "p_holm": 0.0729157083368871,
+        "q_bh_exploratory": 0.027793010531165074
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 189,
+        "n_nonsevere": 132,
+        "n_severe": 57,
+        "excluded": 1,
+        "status": "PASS",
+        "p_lrt": 0.24322942085339852,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          2.764515561533988
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.5064860900559394
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -108.84363081444494,
+        "log_likelihood_full": -108.16274136546434,
+        "effect": {
+          "beta": 0.23285398071557953,
+          "se": 0.20072583162317298,
+          "OR": 1.2621971607443456,
+          "OR_ci95": [
+            0.8516655126418793,
+            1.8706189800372894
+          ],
+          "p_wald": 0.24602443419690379
+        },
+        "statistic": 1.3617788979611873,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.2983821215107512,
+            "se": 0.2003751116749548,
+            "OR": 1.3476766657438535,
+            "OR_ci95": [
+              0.9099679673816178,
+              1.9959300332478493
+            ],
+            "p_wald": 0.13645638280695135
+          },
+          "ALT": {
+            "beta": 0.16011764986691993,
+            "se": 0.17901858412823937,
+            "OR": 1.1736489425115002,
+            "OR_ci95": [
+              0.8263372237423695,
+              1.6669366944648454
+            ],
+            "p_wald": 0.371097670120598
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.022883003154057748,
+          "severe": 0.3161820092500785,
+          "difference": 0.3390650124041362
+        },
+        "p_holm": 0.24322942085339852,
+        "q_bh_exploratory": 0.24322942085339852
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 190,
+        "n_nonsevere": 133,
+        "n_severe": 57,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.10895317487613757,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          2.768008312563899
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.5105986578522422
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -109.78285598614244,
+        "log_likelihood_full": -108.49818594695942,
+        "effect": {
+          "beta": 0.28950936965296864,
+          "se": 0.18610780237054358,
+          "OR": 1.3357719569681048,
+          "OR_ci95": [
+            0.9275067376305952,
+            1.9237452933016226
+          ],
+          "p_wald": 0.1198031463147522
+        },
+        "statistic": 2.569340078366025,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.1427605669007175,
+            "se": 0.18329191580125284,
+            "OR": 1.1534535936318553,
+            "OR_ci95": [
+              0.8053446256905736,
+              1.6520321241622387
+            ],
+            "p_wald": 0.43605632190289534
+          },
+          "ALT": {
+            "beta": 0.19839688187040594,
+            "se": 0.1783125909750286,
+            "OR": 1.2194462739117233,
+            "OR_ci95": [
+              0.8597708536947201,
+              1.729587841419423
+            ],
+            "p_wald": 0.26586509639228284
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.031125046984760374,
+          "severe": 0.30388323327499933,
+          "difference": 0.3350082802597597
+        },
+        "p_holm": 0.21790634975227513,
+        "q_bh_exploratory": 0.12451791414415722
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 190,
+        "n_nonsevere": 133,
+        "n_severe": 57,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.028679741668527717,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=3",
+          "underlying_disease=4",
+          "underlying_disease=1",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "underlying_disease=7"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          3.0819373921255377
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.37387702001073364
+        ],
+        "n_parameters_full": 12,
+        "events_per_parameter": 5.181818181818182,
+        "log_likelihood_reduced": -109.60783444479817,
+        "log_likelihood_full": -107.21446695089222,
+        "effect": {
+          "beta": 0.4560115926168171,
+          "se": 0.22141909421928557,
+          "OR": 1.5777686351276743,
+          "OR_ci95": [
+            1.0222827761042053,
+            2.4350932287828106
+          ],
+          "p_wald": 0.03944681101971988
+        },
+        "statistic": 4.786734987811911,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.2542838002133767,
+            "se": 0.19180650193685642,
+            "OR": 1.2895377234224459,
+            "OR_ci95": [
+              0.8854581931455963,
+              1.8780192594097007
+            ],
+            "p_wald": 0.1849288591845364
+          },
+          "AST": {
+            "beta": 0.20537243331749122,
+            "se": 0.19231957026237873,
+            "OR": 1.2279823213388947,
+            "OR_ci95": [
+              0.8423438308457255,
+              1.7901722863060159
+            ],
+            "p_wald": 0.285578842770134
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.13623262628615185,
+          "severe": 0.21472216193259094,
+          "difference": 0.3509547882187428
+        },
+        "p_holm": 0.11471896667411087,
+        "q_bh_exploratory": 0.04588758666964435
+      }
+    ],
+    "drug_denosumab_only": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 60,
+        "n_nonsevere": 45,
+        "n_severe": 15,
+        "excluded": 4,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 60,
+        "n_nonsevere": 45,
+        "n_severe": 15,
+        "excluded": 4,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 64,
+        "n_nonsevere": 49,
+        "n_severe": 15,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": {
+          "reduced": "complete or quasi-complete separation",
+          "full": "complete or quasi-complete separation"
+        },
+        "p_holm": null,
+        "q_bh_exploratory": null
+      }
+    ],
+    "drug_both_only": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 31,
+        "n_nonsevere": 24,
+        "n_severe": 7,
+        "excluded": 1,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 31,
+        "n_nonsevere": 24,
+        "n_severe": 7,
+        "excluded": 1,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 32,
+        "n_nonsevere": 25,
+        "n_severe": 7,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 32,
+        "n_nonsevere": 25,
+        "n_severe": 7,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 31,
+        "n_nonsevere": 24,
+        "n_severe": 7,
+        "excluded": 1,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 31,
+        "n_nonsevere": 24,
+        "n_severe": 7,
+        "excluded": 1,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 32,
+        "n_nonsevere": 25,
+        "n_severe": 7,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 32,
+        "n_nonsevere": 25,
+        "n_severe": 7,
+        "excluded": 0,
+        "status": "NOT_ESTIMABLE",
+        "p_lrt": null,
+        "reason": "insufficient complete patients in either class or zero variance",
+        "p_holm": null,
+        "q_bh_exploratory": null
+      }
+    ],
+    "exclude_high_influence": [
+      {
+        "labs": [
+          "ALT",
+          "GGT"
+        ],
+        "n": 271,
+        "n_nonsevere": 195,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.03461032518432987,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.76058256281173,
+          3.281856626281829
+        ],
+        "scale_sd": [
+          0.5175162360103049,
+          0.6739751931087504
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.846153846153846,
+        "log_likelihood_reduced": -150.10873015113737,
+        "log_likelihood_full": -147.87658156006108,
+        "effect": {
+          "beta": 0.26937122298959226,
+          "se": 0.15467799854987624,
+          "OR": 1.3091410341020275,
+          "OR_ci95": [
+            0.9667724918220375,
+            1.77275446050363
+          ],
+          "p_wald": 0.08159655239798387
+        },
+        "statistic": 4.464297182152563,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.28301026608930074,
+            "se": 0.16836690462427176,
+            "OR": 1.3271187860671936,
+            "OR_ci95": [
+              0.9541038050171443,
+              1.8459671401277074
+            ],
+            "p_wald": 0.09277964449155456
+          },
+          "GGT": {
+            "beta": -0.18256090768833388,
+            "se": 0.18181007086824533,
+            "OR": 0.833133898123134,
+            "OR_ci95": [
+              0.5833884038336358,
+              1.189794119390463
+            ],
+            "p_wald": 0.31531605971566357
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.25426953801694185,
+          "severe": 0.6527141773190057,
+          "difference": 0.39844463930206386
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 0.22465937916717768,
+        "p_holm": 0.1038309755529896,
+        "q_bh_exploratory": 0.046147100245773155
+      },
+      {
+        "labs": [
+          "GGT",
+          "UREA"
+        ],
+        "n": 271,
+        "n_nonsevere": 195,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 9.149019407536673e-05,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.281856626281829,
+          1.8477397430647404
+        ],
+        "scale_sd": [
+          0.6739751931087504,
+          0.2812429868973163
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.846153846153846,
+        "log_likelihood_reduced": -150.81162392200392,
+        "log_likelihood_full": -143.15929037941783,
+        "effect": {
+          "beta": 0.6794883196585662,
+          "se": 0.19357098082081492,
+          "OR": 1.9728679961515525,
+          "OR_ci95": [
+            1.3499886281168159,
+            2.8831414199899807
+          ],
+          "p_wald": 0.00044763525493575094
+        },
+        "statistic": 15.304667085172184,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "GGT": {
+            "beta": -0.014971473489735524,
+            "se": 0.16555979252953654,
+            "OR": 0.9851400418097465,
+            "OR_ci95": [
+              0.712152856771242,
+              1.3627704961782576
+            ],
+            "p_wald": 0.9279459907961076
+          },
+          "UREA": {
+            "beta": 0.14524392231127278,
+            "se": 0.16597669255740685,
+            "OR": 1.156321588505796,
+            "OR_ci95": [
+              0.8352164072303917,
+              1.6008780532441558
+            ],
+            "p_wald": 0.38152697525545787
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.11367119575156516,
+          "severe": 0.3500418808350886,
+          "difference": 0.4637130765866537
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 0.46247522458764884,
+        "p_holm": 0.0007319215526029339,
+        "q_bh_exploratory": 0.0006528027785028204
+      },
+      {
+        "labs": [
+          "ALT",
+          "UREA"
+        ],
+        "n": 283,
+        "n_nonsevere": 206,
+        "n_severe": 77,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.0001632006946257051,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          2.768008312563899,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.5105986578522422,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.923076923076923,
+        "log_likelihood_reduced": -154.63095476099068,
+        "log_likelihood_full": -147.52423468160129,
+        "effect": {
+          "beta": 0.6189179873153376,
+          "se": 0.17990220335977375,
+          "OR": 1.8569177459041741,
+          "OR_ci95": [
+            1.3051476132649595,
+            2.6419567258204286
+          ],
+          "p_wald": 0.0005810644984718537
+        },
+        "statistic": 14.21344015877878,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "ALT": {
+            "beta": 0.26014153864383205,
+            "se": 0.163608573201913,
+            "OR": 1.2971136653828184,
+            "OR_ci95": [
+              0.9412698864451088,
+              1.7874829367772056
+            ],
+            "p_wald": 0.11182942200238585
+          },
+          "UREA": {
+            "beta": 0.09139344044723643,
+            "se": 0.1652528384768995,
+            "OR": 1.0957000131681511,
+            "OR_ci95": [
+              0.7925527837794965,
+              1.5147994473396549
+            ],
+            "p_wald": 0.5802276890270892
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": 0.027531272764527923,
+          "severe": 0.48348752911647846,
+          "difference": 0.45595625635195053
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 1.0767617586506744,
+        "p_holm": 0.0011424048623799358,
+        "q_bh_exploratory": 0.0006528027785028204
+      },
+      {
+        "labs": [
+          "AST",
+          "UREA"
+        ],
+        "n": 283,
+        "n_nonsevere": 206,
+        "n_severe": 77,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.012218037083469718,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          3.0819373921255377,
+          1.8554245008872476
+        ],
+        "scale_sd": [
+          0.37387702001073364,
+          0.27898868728875326
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.923076923076923,
+        "log_likelihood_reduced": -155.26008174696236,
+        "log_likelihood_full": -152.12060601506283,
+        "effect": {
+          "beta": 0.436045588688963,
+          "se": 0.18443995644556443,
+          "OR": 1.5465792996649008,
+          "OR_ci95": [
+            1.077399122437839,
+            2.2200756250290867
+          ],
+          "p_wald": 0.018071000551742076
+        },
+        "statistic": 6.2789514637990465,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "AST": {
+            "beta": 0.15245010144696183,
+            "se": 0.1638062550415697,
+            "OR": 1.1646843445810957,
+            "OR_ci95": [
+              0.8448431764263695,
+              1.6056111481543325
+            ],
+            "p_wald": 0.35202260560476983
+          },
+          "UREA": {
+            "beta": 0.08315513200604842,
+            "se": 0.15712570017514052,
+            "OR": 1.0867103790336543,
+            "OR_ci95": [
+              0.7986714802707693,
+              1.4786297959445116
+            ],
+            "p_wald": 0.5966481253312319
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.02363921856748381,
+          "severe": 0.34293370693518255,
+          "difference": 0.36657292550266635
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 0.8313192012382423,
+        "p_holm": 0.04887214833387887,
+        "q_bh_exploratory": 0.01954885933355155
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "AST"
+        ],
+        "n": 281,
+        "n_nonsevere": 204,
+        "n_severe": 77,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.0006488763774520108,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          3.0803030027173395
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.3729912900124423
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.923076923076923,
+        "log_likelihood_reduced": -155.34158269448403,
+        "log_likelihood_full": -149.52645489712796,
+        "effect": {
+          "beta": 0.6688411106730829,
+          "se": 0.21444749633492977,
+          "OR": 1.9519738876502766,
+          "OR_ci95": [
+            1.28214151853874,
+            2.9717484403835797
+          ],
+          "p_wald": 0.0018152521950313217
+        },
+        "statistic": 11.630255594712139,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.4096009440595992,
+            "se": 0.17864166730101846,
+            "OR": 1.5062166004857291,
+            "OR_ci95": [
+              1.0612736145270232,
+              2.1377036199942374
+            ],
+            "p_wald": 0.021855869451202697
+          },
+          "AST": {
+            "beta": 0.05351455741148754,
+            "se": 0.1717239720383369,
+            "OR": 1.054972349322405,
+            "OR_ci95": [
+              0.7534759018351669,
+              1.4771098254424477
+            ],
+            "p_wald": 0.7553207760442378
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.10859195989081669,
+          "severe": 0.3498276828716147,
+          "difference": 0.4584196427624314
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 0.5114616969574223,
+        "p_holm": 0.003893258264712065,
+        "q_bh_exploratory": 0.0015220203403815379
+      },
+      {
+        "labs": [
+          "NEUT#",
+          "ALT"
+        ],
+        "n": 281,
+        "n_nonsevere": 205,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.04806365436219969,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          1.5211638348974956,
+          2.764515561533988
+        ],
+        "scale_sd": [
+          0.32301177255484653,
+          0.5064860900559394
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.846153846153846,
+        "log_likelihood_reduced": -150.4585664360204,
+        "log_likelihood_full": -148.50468704829063,
+        "effect": {
+          "beta": 0.2993648580362636,
+          "se": 0.15672795298551465,
+          "OR": 1.3490017278146662,
+          "OR_ci95": [
+            0.9922141825378794,
+            1.834085516689821
+          ],
+          "p_wald": 0.05612132873569709
+        },
+        "statistic": 3.907758775459513,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "NEUT#": {
+            "beta": 0.36499104857461295,
+            "se": 0.17301656447144198,
+            "OR": 1.4405011135532668,
+            "OR_ci95": [
+              1.026222734641494,
+              2.022020549830352
+            ],
+            "p_wald": 0.03489516417455326
+          },
+          "ALT": {
+            "beta": 0.1437756005587136,
+            "se": 0.1552505358892498,
+            "OR": 1.154624982251193,
+            "OR_ci95": [
+              0.8517094270683696,
+              1.5652742675719504
+            ],
+            "p_wald": 0.3544004428957396
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.035146263353513875,
+          "severe": 0.358279704114145,
+          "difference": 0.3934259674676589
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 0,
+        "removed_severe": 3,
+        "max_abs_approx_DFBETA": 0.3803804879472831,
+        "p_holm": 0.1038309755529896,
+        "q_bh_exploratory": 0.05492989069965679
+      },
+      {
+        "labs": [
+          "WBC",
+          "ALT"
+        ],
+        "n": 283,
+        "n_nonsevere": 206,
+        "n_severe": 77,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.06553962774230657,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=6",
+          "underlying_disease=5",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          2.768008312563899
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.5105986578522422
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.923076923076923,
+        "log_likelihood_reduced": -154.67354255917127,
+        "log_likelihood_full": -152.97787208960463,
+        "effect": {
+          "beta": 0.27074925581042686,
+          "se": 0.15272333651418207,
+          "OR": 1.31094631699798,
+          "OR_ci95": [
+            0.9718216457781982,
+            1.7684111621885046
+          ],
+          "p_wald": 0.07626041549114851
+        },
+        "statistic": 3.391340939133272,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.21872705485427416,
+            "se": 0.16315227508127658,
+            "OR": 1.2444915523984685,
+            "OR_ci95": [
+              0.9038918792876819,
+              1.7134341611871327
+            ],
+            "p_wald": 0.18004017336251754
+          },
+          "ALT": {
+            "beta": 0.21570600812670718,
+            "se": 0.1492907662120533,
+            "OR": 1.2407375586170628,
+            "OR_ci95": [
+              0.9259838205717706,
+              1.662480115918734
+            ],
+            "p_wald": 0.1484939174176194
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.02757723450841095,
+          "severe": 0.2436884226720643,
+          "difference": 0.27126565718047524
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 1,
+        "removed_severe": 2,
+        "max_abs_approx_DFBETA": 0.3177619137129661,
+        "p_holm": 0.1038309755529896,
+        "q_bh_exploratory": 0.06553962774230657
+      },
+      {
+        "labs": [
+          "WBC",
+          "AST"
+        ],
+        "n": 283,
+        "n_nonsevere": 207,
+        "n_severe": 76,
+        "excluded": 0,
+        "status": "PASS",
+        "p_lrt": 0.0007610101701907689,
+        "context_reference": {
+          "sex": "女",
+          "underlying_disease": "2",
+          "drug_type": "1"
+        },
+        "dropped_redundant_context": [],
+        "context_terms": [
+          "intercept",
+          "age",
+          "sex=男",
+          "underlying_disease=4",
+          "underlying_disease=3",
+          "underlying_disease=1",
+          "underlying_disease=7",
+          "underlying_disease=5",
+          "underlying_disease=6",
+          "drug_type=2",
+          "drug_type=3"
+        ],
+        "scale_mean": [
+          5.944650349650347,
+          3.0819373921255377
+        ],
+        "scale_sd": [
+          2.100364200049488,
+          0.37387702001073364
+        ],
+        "n_parameters_full": 14,
+        "events_per_parameter": 5.846153846153846,
+        "log_likelihood_reduced": -156.08892849221746,
+        "log_likelihood_full": -150.42193110457595,
+        "effect": {
+          "beta": 0.6430007644282604,
+          "se": 0.21146358390013606,
+          "OR": 1.9021803187272277,
+          "OR_ci95": [
+            1.2567634879553695,
+            2.879054014244016
+          ],
+          "p_wald": 0.0023601610689205493
+        },
+        "statistic": 11.333994775283031,
+        "df": 1,
+        "main_effects_at_other_mean": {
+          "WBC": {
+            "beta": 0.2251036161092389,
+            "se": 0.16594932531882292,
+            "OR": 1.252452483722115,
+            "OR_ci95": [
+              0.9047007212054826,
+              1.7338741831569884
+            ],
+            "p_wald": 0.17495286496201357
+          },
+          "AST": {
+            "beta": 0.1700716719495801,
+            "se": 0.16863331399359274,
+            "OR": 1.1853898074743565,
+            "OR_ci95": [
+              0.8517659043392702,
+              1.6496891792752504
+            ],
+            "p_wald": 0.31320033270728687
+          }
+        },
+        "adjusted_pair_correlations": {
+          "nonsevere": -0.09941539292398476,
+          "severe": 0.30773156323050366,
+          "difference": 0.4071469561544884
+        },
+        "n_removed_influence": 3,
+        "removed_nonsevere": 0,
+        "removed_severe": 3,
+        "max_abs_approx_DFBETA": 0.501704407375389,
+        "p_holm": 0.003893258264712065,
+        "q_bh_exploratory": 0.0015220203403815379
+      }
+    ]
+  },
+  "analysis_counts": {
+    "single_estimable": 23,
+    "primary_estimable": 8,
+    "quadratic_estimable": 8,
+    "primary_holm_significant": 2
+  },
+  "status": "PASS_CLINICAL_CHARACTERIZATION"
+}

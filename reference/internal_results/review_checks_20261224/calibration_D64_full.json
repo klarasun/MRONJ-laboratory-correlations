@@ -1,0 +1,42 @@
+{
+ "global_p": 0.006993006993006993,
+ "domains": {
+  "inflammation-liver": 0.01098901098901099,
+  "liver-renal_metabolic": 0.1028971028971029,
+  "hematopoiesis-nutrition": 0.13186813186813187,
+  "hematopoiesis-liver": 0.7382617382617382,
+  "coagulation-nutrition": 0.8931068931068931,
+  "coagulation-hematopoiesis": 0.8931068931068931,
+  "hematopoiesis-renal_metabolic": 0.9430569430569431,
+  "coagulation-inflammation": 0.986013986013986,
+  "nutrition-renal_metabolic": 0.986013986013986,
+  "liver-nutrition": 0.994005994005994,
+  "coagulation-liver": 0.995004995004995,
+  "coagulation-renal_metabolic": 0.995004995004995,
+  "inflammation-nutrition": 0.995004995004995,
+  "hematopoiesis-inflammation": 0.995004995004995,
+  "inflammation-renal_metabolic": 0.995004995004995
+ },
+ "pairs": {
+  "ALT-GGT": 0.029970029970029972,
+  "GGT-UREA": 0.15784215784215785,
+  "NEUT#-AST": 0.22777222777222778,
+  "ALT-UREA": 0.23176823176823177,
+  "NEUT#-ALT": 0.47952047952047955,
+  "WBC-AST": 0.5144855144855145,
+  "MCV-AST": 0.6103896103896104,
+  "ALB-PA": 0.6853146853146853,
+  "WBC-ALT": 0.7092907092907093,
+  "ALB-HGB": 0.7102897102897103,
+  "AST-GGT": 0.7172827172827173,
+  "ALB-RBC": 0.98001998001998,
+  "AST-UREA": 0.984015984015984,
+  "ALB-GLU": 0.986013986013986,
+  "GLB-RDW-CV": 0.995004995004995,
+  "RBC-CREA": 0.999000999000999,
+  "AST-TBIL": 0.999000999000999,
+  "ALB-RDW-CV": 0.999000999000999,
+  "HGB-CREA": 0.999000999000999,
+  "MONO%-GGT": 0.999000999000999
+ }
+}

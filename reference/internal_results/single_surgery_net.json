@@ -1,0 +1,44 @@
+{
+ "part": "net",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6"
+ },
+ "operations_distribution": {
+  "1": 248,
+  "2": 22,
+  "3": 12,
+  "4": 2,
+  "5": 1,
+  "6": 1
+ },
+ "counts": {
+  "nonsevere": 186,
+  "severe": 62
+ },
+ "excluded_counts": {
+  "nonsevere": 21,
+  "severe": 17
+ },
+ "bootstrap": 1999,
+ "n": 248,
+ "global_p": 0.005,
+ "global_statistic": 1.652865574954363,
+ "inflammation_liver_holm": 0.0075,
+ "liver_renal_holm": 0.021,
+ "n_modules_holm": 2,
+ "n_edges_fwer": 3,
+ "edges": {
+  "ALT-GGT": {
+   "diff": 0.41554863797973607,
+   "p_maxT": 0.005
+  },
+  "GGT-UREA": {
+   "diff": 0.4409038500681616,
+   "p_maxT": 0.0215
+  }
+ }
+}

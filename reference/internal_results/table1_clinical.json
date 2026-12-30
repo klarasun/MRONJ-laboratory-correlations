@@ -1,0 +1,123 @@
+{
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "n": {
+  "nonsevere": 207,
+  "severe": 79
+ },
+ "disease_duration_months": {
+  "nonsevere": "6 (3-12)",
+  "severe": "10 (4.5-12)",
+  "missing": 0,
+  "p_mannwhitney": 0.014157813453587097
+ },
+ "site": {
+  "rows": {
+   "Both jaws": {
+    "nonsevere": 6,
+    "severe": 8,
+    "pct_nonsevere": 2.9,
+    "pct_severe": 10.1
+   },
+   "Mandible": {
+    "nonsevere": 130,
+    "severe": 63,
+    "pct_nonsevere": 62.8,
+    "pct_severe": 79.7
+   },
+   "Maxilla": {
+    "nonsevere": 71,
+    "severe": 8,
+    "pct_nonsevere": 34.3,
+    "pct_severe": 10.1
+   }
+  },
+  "test": null,
+  "p": null,
+  "min_expected": 3.867132867132867,
+  "missing": 0
+ },
+ "trigger": {
+  "rows": {
+   "Tooth extraction": {
+    "nonsevere": 87,
+    "severe": 43,
+    "pct_nonsevere": 42.0,
+    "pct_severe": 54.4
+   },
+   "Tooth loss or loosening": {
+    "nonsevere": 15,
+    "severe": 4,
+    "pct_nonsevere": 7.2,
+    "pct_severe": 5.1
+   },
+   "Swelling and pain": {
+    "nonsevere": 83,
+    "severe": 24,
+    "pct_nonsevere": 40.1,
+    "pct_severe": 30.4
+   },
+   "Pus discharge or bone exposure": {
+    "nonsevere": 17,
+    "severe": 6,
+    "pct_nonsevere": 8.2,
+    "pct_severe": 7.6
+   },
+   "Other": {
+    "nonsevere": 5,
+    "severe": 2,
+    "pct_nonsevere": 2.4,
+    "pct_severe": 2.5
+   }
+  },
+  "test": null,
+  "p": null,
+  "min_expected": 1.9335664335664335,
+  "missing": 0
+ },
+ "more_than_one_operation": {
+  "rows": {
+   "More than one": {
+    "nonsevere": 21,
+    "severe": 17,
+    "pct_nonsevere": 10.1,
+    "pct_severe": 21.5
+   },
+   "One": {
+    "nonsevere": 186,
+    "severe": 62,
+    "pct_nonsevere": 89.9,
+    "pct_severe": 78.5
+   }
+  },
+  "test": "chi2",
+  "p": 0.011281945103687331,
+  "min_expected": 10.496503496503497,
+  "missing": 0
+ },
+ "last_operation": {
+  "rows": {
+   "Curettage": {
+    "nonsevere": 62,
+    "severe": 5,
+    "pct_nonsevere": 30.0,
+    "pct_severe": 6.3
+   },
+   "Resection": {
+    "nonsevere": 134,
+    "severe": 41,
+    "pct_nonsevere": 64.7,
+    "pct_severe": 51.9
+   },
+   "Resection with flap reconstruction": {
+    "nonsevere": 11,
+    "severe": 33,
+    "pct_nonsevere": 5.3,
+    "pct_severe": 41.8
+   }
+  },
+  "test": "chi2",
+  "p": 9.569842554617364e-15,
+  "min_expected": 12.153846153846153,
+  "missing": 0
+ }
+}

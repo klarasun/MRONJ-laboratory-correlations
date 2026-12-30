@@ -1,0 +1,453 @@
+{
+ "part": "screen",
+ "workbook_sha256": "a5a8da88222711db5ae67436f6380ff1287abc6429a6178bf5684be428193887",
+ "n_flags_defined": 31,
+ "n_flags_tested": 31,
+ "flags": [
+  {
+   "flag": "WBC low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "26/207",
+   "severe": "0/79",
+   "status": "PASS",
+   "OR": 0.03730785365863357,
+   "OR_profile_ci95": [
+    0.0002911742206057013,
+    0.28114080632030536
+   ],
+   "p": 9.27636660189006e-05,
+   "p_bonferroni": 0.0028756736465859185
+  },
+  {
+   "flag": "UREA high",
+   "source": "WS/T 404.5-2015",
+   "nonsevere": "8/207",
+   "severe": "10/79",
+   "status": "PASS",
+   "OR": 4.876327082428707,
+   "OR_profile_ci95": [
+    1.7955167092616906,
+    13.87981500286688
+   ],
+   "p": 0.0020128670795458575,
+   "p_bonferroni": 0.06239887946592158
+  },
+  {
+   "flag": "NEUT# low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "21/205",
+   "severe": "2/79",
+   "status": "PASS",
+   "OR": 0.30619303896812283,
+   "OR_profile_ci95": [
+    0.05894632220154092,
+    1.040253819265188
+   ],
+   "p": 0.058726791654887735,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "CREA low",
+   "source": "WS/T 404.5-2015",
+   "nonsevere": "31/207",
+   "severe": "7/79",
+   "status": "PASS",
+   "OR": 0.45356872461144665,
+   "OR_profile_ci95": [
+    0.17367243145817424,
+    1.0602985999488086
+   ],
+   "p": 0.06889750947549322,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "LYM% low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "48/205",
+   "severe": "26/79",
+   "status": "PASS",
+   "OR": 1.5714876494637198,
+   "OR_profile_ci95": [
+    0.8671729100456915,
+    2.8248386510586743
+   ],
+   "p": 0.13499516924543134,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "TBIL high",
+   "source": "WS/T 404.4-2018",
+   "nonsevere": "3/196",
+   "severe": "3/77",
+   "status": "PASS",
+   "OR": 2.912621333821137,
+   "OR_profile_ci95": [
+    0.58815077309331,
+    14.676507431432865
+   ],
+   "p": 0.18139931759256567,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "UREA low",
+   "source": "WS/T 404.5-2015",
+   "nonsevere": "7/207",
+   "severe": "7/79",
+   "status": "PASS",
+   "OR": 1.9869918249770055,
+   "OR_profile_ci95": [
+    0.6644448234694375,
+    5.921030810687055
+   ],
+   "p": 0.21418930092656646,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "PLT low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "9/207",
+   "severe": "6/79",
+   "status": "PASS",
+   "OR": 1.9242149954424717,
+   "OR_profile_ci95": [
+    0.6280841988874674,
+    5.580977512080083
+   ],
+   "p": 0.24189948916740867,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "AST high",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "15/207",
+   "severe": "7/79",
+   "status": "PASS",
+   "OR": 1.790557769528808,
+   "OR_profile_ci95": [
+    0.6472073809609665,
+    4.6625532335688264
+   ],
+   "p": 0.2517499196433175,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "MCV low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "6/207",
+   "severe": "4/79",
+   "status": "PASS",
+   "OR": 2.1073399612182633,
+   "OR_profile_ci95": [
+    0.5522913763918424,
+    7.540278600698252
+   ],
+   "p": 0.2614472418215038,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "MCV high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "27/207",
+   "severe": "6/79",
+   "status": "PASS",
+   "OR": 0.5935501036160413,
+   "OR_profile_ci95": [
+    0.21447374960839669,
+    1.4493766048035455
+   ],
+   "p": 0.26167934438089313,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "ALT high",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "7/207",
+   "severe": "4/79",
+   "status": "PASS",
+   "OR": 2.010100167809068,
+   "OR_profile_ci95": [
+    0.5274676024845344,
+    6.961057898927483
+   ],
+   "p": 0.29034797416022784,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "CREA high",
+   "source": "WS/T 404.5-2015",
+   "nonsevere": "25/207",
+   "severe": "12/79",
+   "status": "PASS",
+   "OR": 1.5162036083522292,
+   "OR_profile_ci95": [
+    0.6646568553164631,
+    3.3488216620921336
+   ],
+   "p": 0.3154262355952399,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "PA high",
+   "source": "WS/T 404.9-2026",
+   "nonsevere": "1/192",
+   "severe": "1/78",
+   "status": "PASS",
+   "OR": 3.665196677306106,
+   "OR_profile_ci95": [
+    0.24656522583684207,
+    59.68463087968109
+   ],
+   "p": 0.3213034349198909,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "HGB high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "1/207",
+   "severe": "1/79",
+   "status": "PASS",
+   "OR": 3.368386424230776,
+   "OR_profile_ci95": [
+    0.23961958600319166,
+    46.18905424211775
+   ],
+   "p": 0.33552565988390826,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "HGB low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "123/207",
+   "severe": "52/79",
+   "status": "PASS",
+   "OR": 1.304595409466485,
+   "OR_profile_ci95": [
+    0.7505871015736006,
+    2.3026078996877253
+   ],
+   "p": 0.34814962926068005,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "GGT high",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "24/196",
+   "severe": "14/78",
+   "status": "PASS",
+   "OR": 1.4094102980885967,
+   "OR_profile_ci95": [
+    0.6675864811007197,
+    2.8988276301342317
+   ],
+   "p": 0.3611022107559808,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "MONO% low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "3/205",
+   "severe": "2/79",
+   "status": "PASS",
+   "OR": 2.162695923064162,
+   "OR_profile_ci95": [
+    0.3360783050390187,
+    12.129979196810586
+   ],
+   "p": 0.3889771360645713,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "PA low",
+   "source": "WS/T 404.9-2026",
+   "nonsevere": "60/192",
+   "severe": "29/78",
+   "status": "PASS",
+   "OR": 1.2129582481679897,
+   "OR_profile_ci95": [
+    0.6843301854951771,
+    2.1289781136938037
+   ],
+   "p": 0.5050796928171157,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "ALB low",
+   "source": "WS/T 404.2-2012",
+   "nonsevere": "107/207",
+   "severe": "45/79",
+   "status": "PASS",
+   "OR": 1.197392896932056,
+   "OR_profile_ci95": [
+    0.7047022275231726,
+    2.04609059809578
+   ],
+   "p": 0.5059430768170663,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "PLT high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "12/207",
+   "severe": "6/79",
+   "status": "PASS",
+   "OR": 1.4027014380418832,
+   "OR_profile_ci95": [
+    0.4697268886137878,
+    3.878036486112053
+   ],
+   "p": 0.5289740624717574,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "RBC low",
+   "source": "WS/T 405-2012",
+   "nonsevere": "121/207",
+   "severe": "50/79",
+   "status": "PASS",
+   "OR": 1.1857303447234662,
+   "OR_profile_ci95": [
+    0.6745184853478876,
+    2.1114581280388793
+   ],
+   "p": 0.5559996873977925,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "WBC high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "13/207",
+   "severe": "5/79",
+   "status": "PASS",
+   "OR": 0.738565837407614,
+   "OR_profile_ci95": [
+    0.22750852104604113,
+    2.1193081627807686
+   ],
+   "p": 0.5832214745918092,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "GGT low",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "3/196",
+   "severe": "2/78",
+   "status": "PASS",
+   "OR": 1.621412902968215,
+   "OR_profile_ci95": [
+    0.2503281510212236,
+    9.060866390162825
+   ],
+   "p": 0.5856646841333097,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "LYM% high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "3/205",
+   "severe": "0/79",
+   "status": "PASS",
+   "OR": 0.5073704219567418,
+   "OR_profile_ci95": [
+    0.003659927666347575,
+    5.925311779519199
+   ],
+   "p": 0.6382169484207032,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "ALT low",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "18/207",
+   "severe": "9/79",
+   "status": "PASS",
+   "OR": 1.173995212095217,
+   "OR_profile_ci95": [
+    0.483311800070392,
+    2.6978154247497943
+   ],
+   "p": 0.7135395733844658,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "RBC high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "2/207",
+   "severe": "0/79",
+   "status": "PASS",
+   "OR": 0.5977519234193392,
+   "OR_profile_ci95": [
+    0.004222885733230346,
+    8.07486071767604
+   ],
+   "p": 0.7325411230681584,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "NEUT# high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "14/205",
+   "severe": "6/79",
+   "status": "PASS",
+   "OR": 0.9054257325365259,
+   "OR_profile_ci95": [
+    0.30502371832276387,
+    2.439609258856971
+   ],
+   "p": 0.8486787576700123,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "ALB high",
+   "source": "WS/T 404.2-2012",
+   "nonsevere": "1/207",
+   "severe": "0/79",
+   "status": "PASS",
+   "OR": 0.7529162562417968,
+   "OR_profile_ci95": [
+    0.005070284967902951,
+    14.74389520556121
+   ],
+   "p": 0.8608932262458869,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "AST low",
+   "source": "WS/T 404.1-2012",
+   "nonsevere": "26/207",
+   "severe": "12/79",
+   "status": "PASS",
+   "OR": 0.9759961952096825,
+   "OR_profile_ci95": [
+    0.4321517206049834,
+    2.1146327026629157
+   ],
+   "p": 0.9518093119283767,
+   "p_bonferroni": 1.0
+  },
+  {
+   "flag": "MONO% high",
+   "source": "WS/T 405-2012",
+   "nonsevere": "36/205",
+   "severe": "16/79",
+   "status": "PASS",
+   "OR": 0.9966227106464225,
+   "OR_profile_ci95": [
+    0.5003208815769807,
+    1.917676521663752
+   ],
+   "p": 0.9920817276656755,
+   "p_bonferroni": 1.0
+  }
+ ],
+ "pending_verification": [],
+ "excluded_no_national_reference_interval": [
+  "GLB",
+  "RDW-CV",
+  "PT",
+  "APTT",
+  "FIB",
+  "UA",
+  "GLU"
+ ],
+ "note": "Firth penalized logistic regression adjusted for age, sex, underlying disease and medication type; Bonferroni across tested flags"
+}
