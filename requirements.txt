@@ -1,0 +1,10 @@
+# Core packages: same versions as the environment that produced the uploaded results
+# (recorded in experiment_*_summary.json: Python 3.11.18)
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.6.1
+# Not recorded in the original result files; used for reading the workbook and drawing figures
+pandas
+openpyxl
+matplotlib
+Pillow
